@@ -1,39 +1,91 @@
 import Link from "next/link";
+import "@fontsource/noto-kufi-arabic/arabic-700.css";
+import "@fontsource/noto-kufi-arabic/arabic-800.css";
+import "./landing.css";
 import { readSession } from "@/lib/session";
-import { Mark, Rights, btnPrimaryCls } from "@/components/ui";
+import { Rights } from "@/components/ui";
+
+/* Illustrative figures only; they are not taken from any organisation on the platform. */
+const RINGS = [
+  { k: "I", label: "الأثر", pct: 36, r: 172 },
+  { k: "S", label: "الخدمات", pct: 82, r: 128 },
+  { k: "O", label: "التشغيل", pct: 100, r: 84 },
+];
+
+const ROOT_DOCS = [
+  { t: "القوائم المالية المراجعة", p: "ص 42", x: 335 },
+  { t: "الموازنة التقديرية", p: "ص 7", x: 170 },
+  { t: "التقرير السنوي", p: "ص 18", x: 5 },
+];
 
 const STEPS = [
-  ["اجمع مستندات المنظمة", "الخطة الاستراتيجية، والموازنة، والقوائم المالية المراجعة، والتقارير السنوية والربعية، وتقارير المانحين، برابط من Google Drive أو غيره، مصنفة وفق قائمة المتطلبات."],
-  ["عبّئ النماذج واربط كل رقم بصفحته", "كل خانة تُدخلها تحمل مصدرها: الوثيقة، ورقم الصفحة، والسطر الذي يثبتها. وما كان تقديراً تحليلياً يُوسم بذلك صراحة."],
-  ["اقرأ النتائج وتتبّع أي رقم", "تُحسب النسب والإجماليات والفجوات ونقاط التعادل تلقائياً، وكل رقم محسوب يعرض معادلته والأرقام الداخلة فيه حتى آخر صفحة استند إليها."],
-];
-const OSI = [
-  ["O", "التشغيل", "تكاليف البقاء: الإدارة والمقر والأنظمة والحوكمة. لا يغطيها إلا الدخل غير المقيد، ومستهدفها الحقيقي أن يغطيها الدخل الذاتي."],
-  ["S", "الخدمات", "التكاليف المباشرة للبرامج والمشاريع، مع ما يُحمّل عليها من بنود التشغيل بمنهجية معلنة. يغطيها الدخل المقيد وفائض التشغيل."],
-  ["I", "الأثر", "بعد تغطية المرحلتين يُوجّه الفائض المتكرر إلى التوسع والابتكار والاستثمار في القضية الأساسية للمنظمة."],
-];
-const FORMS = [
-  ["أولاً · أ-1 إلى أ-5", "الاستراتيجية من منظور الاستدامة", "الغاية والرؤية والرسالة، والقيم، والركائز والمؤشرات، والمبادرات، وملخص التبني."],
-  ["ثانياً · ب-1", "منظومة الخدمات المتكاملة", "ما قبل الخدمة وما بعدها، والشركاء، ومن يملك المصلحة والاستعداد للدفع، وفرص الدخل."],
-  ["ثالثاً · ج-1 و ج-2", "تشخيص مصادر الدخل", "الموقع على طيف الدخل، والدخل الذاتي وغير الذاتي، والمقيد وغير المقيد، ودرجة التركز."],
-  ["رابعاً · د-1 و د-2", "واقع الخدمات وتكاليفها", "ارتباط كل خدمة بالأهداف، ونمطها، ومستفيدوها، وتكاليف الخدمات المطلوب تغطيتها سنوياً (S)."],
-  ["خامساً · هـ-1 إلى هـ-5", "التكاليف والفجوة ونقاط التعادل", "فصل التشغيل عن الخدمات، والفجوة حسب مراحل OSI، ونقطة التعادل التشغيلية المستدامة."],
-  ["سادساً · و-1 إلى و-3", "الاستثمارات والأصول", "حصر الأصول وحالتها وعائدها، وتوزيعها على مراحل OSI، والعائد المحتمل عند تفعيلها."],
-];
-const STATS = [
-  ["19", "نموذج عمل من بطاقة المنظمة إلى توزيع الاستثمارات"],
-  ["6", "مراحل تحليل تنتقل نتائج كل منها إلى التي تليها"],
-  ["3", "مراحل في نموذج OSI: التشغيل، والخدمات، والأثر"],
-  ["∞", "منظمات في منصة واحدة، لكل منها مستنداتها ونماذجها"],
+  ["اجمع مستندات المنظمة", "الخطة الاستراتيجية والموازنة والقوائم المالية المراجعة والتقارير السنوية وتقارير المانحين، كلٌّ في تصنيفه وبسنواته."],
+  ["اربط كل رقم بصفحته", "كل خانة تُدخلها تحمل مصدرها: الوثيقة ورقم الصفحة والسطر الذي يثبتها. وما كان تقديراً تحليلياً يُوسم بذلك."],
+  ["اقرأ النتائج وقرّر", "تُحسب النسب والفجوات ونقاط التعادل تلقائياً، ويعرض كل رقم محسوب معادلته والأرقام الداخلة فيها."],
 ];
 
-function Source({ page, doc, note }: { page: string; doc: string; note: string }) {
+const STAGES = [
+  ["أولاً", "الاستراتيجية من منظور الاستدامة", "الغاية والرؤية والرسالة، والقيم، والركائز والمؤشرات، والمبادرات، وملخص التبني."],
+  ["ثانياً", "منظومة الخدمات المتكاملة", "ما قبل الخدمة وما بعدها، والشركاء، ومن يملك المصلحة والاستعداد للدفع."],
+  ["ثالثاً", "تشخيص مصادر الدخل", "الموقع على طيف الدخل، والذاتي وغير الذاتي، والمقيد وغير المقيد، ودرجة التركز."],
+  ["رابعاً", "واقع الخدمات وتكاليفها", "ارتباط كل خدمة بالأهداف ونمطها ومستفيدوها، وتكاليف الخدمات السنوية (S)."],
+  ["خامساً", "التكاليف والفجوة ونقاط التعادل", "فصل التشغيل عن الخدمات، والفجوة حسب مراحل OSI، ونقطة التعادل المستدامة."],
+  ["سادساً", "الاستثمارات والأصول", "حصر الأصول وحالتها وعائدها، وتوزيعها على المراحل، والعائد المحتمل عند تفعيلها."],
+];
+
+function GrowthRings() {
+  const cx = 240;
+  const cy = 210;
   return (
-    <div className="mt-3 rounded-lg border-s-[3px] border-brand bg-white/[0.06] p-3 text-sm">
-      <b>{doc}</b>
-      <span className="ms-2 rounded bg-brand px-1.5 text-xs font-bold text-ink">{page}</span>
-      <p className="mt-1 text-neutral-300">{note}</p>
-    </div>
+    <svg viewBox="0 0 480 520" className="rings" role="img" aria-labelledby="rings-t">
+      <title id="rings-t">حلقات نمو المنظمة: التشغيل مغطى بالكامل، والخدمات 82٪، والأثر 36٪، وجذورها مستندات المنظمة</title>
+      {/* roots: documents feeding the analysis */}
+      <g className="roots" fill="none" strokeLinecap="round">
+        {ROOT_DOCS.map((d, i) => (
+          <path key={d.t} d={`M${cx} ${cy + 40} C ${cx} ${cy + 160}, ${d.x + 70} ${cy + 150}, ${d.x + 70} ${cy + 238}`} style={{ animationDelay: `${0.9 + i * 0.15}s` }} />
+        ))}
+      </g>
+      {RINGS.map((r, i) => (
+        <g key={r.k}>
+          <circle cx={cx} cy={cy} r={r.r} className="track" />
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r.r}
+            pathLength={100}
+            className={`arc arc-${r.k}`}
+            style={{ strokeDasharray: `${r.pct} 100`, animationDelay: `${0.15 + i * 0.25}s` }}
+            transform={`rotate(-90 ${cx} ${cy})`}
+          />
+        </g>
+      ))}
+      <circle cx={cx} cy={cy} r={46} className="core" />
+      <text x={cx} y={cy - 4} textAnchor="middle" className="core-k">OSI</text>
+      <text x={cx} y={cy + 20} textAnchor="middle" className="core-l">منظمتك</text>
+      {RINGS.map((r) => (
+        <g key={`l-${r.k}`} className={`ring-label rl-${r.k}`}>
+          <text x={cx} y={cy - r.r + 5} textAnchor="middle">
+            {r.label} {r.pct === 100 ? "مغطّى" : `${r.pct}٪`}
+          </text>
+        </g>
+      ))}
+      {ROOT_DOCS.map((d) => (
+        <g key={`d-${d.t}`} className="doc-chip">
+          <rect x={d.x} y={cy + 238} width={140} height={58} rx={10} />
+          <text x={d.x + 128} y={cy + 262} textAnchor="start" className="doc-t">{d.t}</text>
+          <text x={d.x + 128} y={cy + 283} textAnchor="start" className="doc-p">{d.p}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Leaf({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 64 40" className={`leaf ${flip ? "flip" : ""}`} aria-hidden="true">
+      <path d="M2 20 C 18 0, 46 0, 62 20 C 46 40, 18 40, 2 20 Z" />
+      <path d="M4 20 H 58" className="vein" />
+    </svg>
   );
 }
 
@@ -41,158 +93,164 @@ export default async function Home() {
   const signedIn = !!(await readSession());
   const cta = signedIn ? "/app" : "/register";
   return (
-    <div className="bg-white">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink/95 text-white backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <Mark />
-            <b className="hidden sm:inline">منصة تحليل الاستدامة المالية</b>
+    <div className="lp">
+      <header className="lp-nav">
+        <div className="lp-wrap lp-nav-in">
+          <Link href="/" className="lp-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="" width={36} height={36} />
+            <span>منصة تحليل الاستدامة المالية</span>
           </Link>
-          <nav className="ms-auto hidden items-center gap-6 text-sm text-neutral-300 md:flex">
-            <a href="#how" className="hover:text-white">كيف تعمل</a>
-            <a href="#trace" className="hover:text-white">تتبّع المصدر</a>
-            <a href="#forms" className="hover:text-white">النماذج</a>
+          <nav className="lp-links" aria-label="أقسام الصفحة">
+            <a href="#how">كيف تعمل</a>
+            <a href="#osi">نموذج OSI</a>
+            <a href="#forms">النماذج</a>
           </nav>
-          {!signedIn && <Link href="/login" className="text-sm font-medium hover:text-brand md:ms-0 ms-auto">تسجيل الدخول</Link>}
-          <Link href="/app" className={`${btnPrimaryCls} !min-h-10 text-sm`}>افتح المنصة</Link>
+          {!signedIn && <Link href="/login" className="lp-login">تسجيل الدخول</Link>}
+          <Link href="/app" className="lp-btn sm">افتح المنصة</Link>
         </div>
       </header>
 
-      <section className="bg-dots relative overflow-hidden bg-ink text-white">
-        <div className="absolute -top-40 -start-40 size-[36rem] rounded-full bg-brand/20 blur-[120px]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:py-28">
-          <div>
-            <p className="font-medium text-brand">للمنظمات غير الربحية وأخصائيي الاستدامة والاستثمار</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">كل رقم في تحليل الاستدامة يعرف من أين جاء</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-300">
-              تجمع المنصة مستندات المنظمة، وتحوّلها إلى نماذج OSI كاملة: مصادر الدخل، وتكاليف الخدمات والتشغيل، والفجوة ونقاط التعادل، والأصول والاستثمارات. انقر أي رقم لترى الوثيقة والصفحة التي جاء منها، أو المعادلة التي حسبته.
+      <section className="lp-hero">
+        <div className="lp-wrap lp-hero-in">
+          <div className="lp-hero-text">
+            <p className="lp-kicker">للمنظمات غير الربحية وأخصائيي الاستدامة والاستثمار</p>
+            <h1>استدامة تنمو من جذور موثّقة</h1>
+            <p className="lp-lead">
+              تبني المنصة صورة الاستدامة المالية لمنظمتك من مستنداتها: من أين يأتي الدخل، وكم يغطي من التشغيل والخدمات، وما الذي يبقى لتعميق الأثر. وكل رقم فيها يعود بنقرة إلى الوثيقة والصفحة التي جاء منها.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={cta} className={btnPrimaryCls}>ابدأ التحليل</Link>
-              <a href="#how" className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 font-medium hover:border-brand">شاهد كيف تعمل</a>
+            <div className="lp-ctas">
+              <Link href={cta} className="lp-btn">ابدأ التحليل</Link>
+              <a href="#how" className="lp-btn ghost">كيف تعمل المنصة</a>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl">
-            <p className="text-sm text-neutral-400">و-1 · إجمالي الأصول</p>
-            <p className="mt-1 text-4xl font-bold text-brand" dir="ltr" style={{ textAlign: "right" }}>2,750,000</p>
-            <p className="mt-3 text-sm text-neutral-300"><b className="text-white">المعادلة:</b> مجموع إجماليات فئات الأصول الأربع</p>
-            <div className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>المبنى الاستثماري وأرضه</span><b dir="ltr">1,200,000</b></div>
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>أرض متبرع بها</span><b dir="ltr">650,000</b></div>
-            </div>
-            <Source page="ص 42" doc="القوائم المالية المراجعة" note="إيضاح (6): الأراضي 900,000، والمباني بصافي قيمة دفترية 950,000" />
-            <p className="mt-4 text-xs text-neutral-500">مثال توضيحي بأرقام افتراضية</p>
+          <div className="lp-hero-art">
+            <GrowthRings />
+            <p className="lp-note">رسم توضيحي بأرقام افتراضية</p>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-neutral-200 bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          {STATS.map(([n, t]) => (
-            <div key={t}>
-              <b className="text-4xl text-brand-dark">{n}</b>
-              <p className="mt-1 text-sm leading-relaxed text-mut">{t}</p>
-            </div>
-          ))}
+      <section id="how" className="lp-sec">
+        <div className="lp-wrap">
+          <h2>من الوثيقة إلى القرار</h2>
+          <p className="lp-sub">المنصة لا تكتفي بعرض النتيجة؛ تحفظ الطريق الذي وصلت به إليها.</p>
+          <ol className="lp-path">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <span className="lp-node" aria-hidden="true">{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">من المستند إلى القرار في ثلاث خطوات</h2>
-        <p className="mt-3 text-lg text-mut">المنصة لا تكتفي بعرض النتيجة؛ هي تحفظ الطريق الذي وصلت به إليها.</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {STEPS.map(([t, d], i) => (
-            <div key={t} className="rounded-2xl border border-neutral-200 p-6">
-              <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-soft font-bold text-brand-dark">{i + 1}</span>
-              <h3 className="mt-4 text-xl font-bold">{t}</h3>
-              <p className="mt-2 leading-relaxed text-mut">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="trace" className="scroll-mt-20 bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+      <section className="lp-trace">
+        <div className="lp-wrap lp-trace-in">
           <div>
-            <h2 className="text-3xl font-bold sm:text-4xl">رقم بلا مصدر لا يدخل التقرير</h2>
-            <p className="mt-4 text-lg leading-relaxed text-neutral-300">
-              حين يسأل مجلس الإدارة أو المانح «من أين جاء هذا الرقم؟» يكون الجواب نقرة واحدة. انقر أي رقم أو نص لترى الوثيقة والصفحة التي جاء منها؛ والرقم الأخضر يعني أنه محسوب ويمكن فتح معادلته.
+            <h2>رقم بلا مصدر لا يدخل التقرير</h2>
+            <p>
+              حين يسأل مجلس الإدارة أو المانح: من أين جاء هذا الرقم؟ يكون الجواب نقرة واحدة. انقر أي رقم لترى الوثيقة والصفحة، أو المعادلة التي حسبته وكل ما دخل فيها.
             </p>
-            <ul className="mt-6 space-y-3 text-neutral-200">
-              {["كل مستند يعرض الأرقام المستخرجة منه وصفحاتها", "كل رقم محسوب يجمع قائمة المستندات التي يستند إليها", "التقديرات التحليلية تظهر منفصلة عن الأرقام الموثقة"].map((x) => (
-                <li key={x} className="flex gap-3"><span className="mt-2 size-2 shrink-0 rounded-full bg-brand" />{x}</li>
-              ))}
+            <ul className="lp-ticks">
+              <li>كل مستند يعرض الأرقام المستخرجة منه وصفحاتها</li>
+              <li>كل رقم محسوب يجمع قائمة المستندات التي يستند إليها</li>
+              <li>التقديرات التحليلية منفصلة عن الأرقام الموثقة</li>
             </ul>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-sm text-neutral-400">تغطية O بالدخل الذاتي</p>
-            <p className="mt-1 text-4xl font-bold text-brand">114.3%</p>
-            <div className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>الدخل الذاتي: إيجارات + خدمات وبرامج مدفوعة</span><b dir="ltr">320,000</b></div>
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>صافي التكاليف التشغيلية O</span><b dir="ltr">280,000</b></div>
+          <figure className="lp-demo" aria-label="مثال على تتبع مصدر رقم">
+            <table>
+              <thead>
+                <tr><th>نوع الدخل</th><th>المبلغ (ريال)</th><th>النسبة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>المنح والتبرعات المقيدة</td><td className="n">640,000</td><td className="n">48.5%</td></tr>
+                <tr className="hit"><td>الخدمات برسوم</td><td className="n">180,000</td><td className="n">13.6%</td></tr>
+                <tr><td>إيجارات الأصول</td><td className="n">140,000</td><td className="n">10.6%</td></tr>
+              </tbody>
+            </table>
+            <div className="lp-src">
+              <p className="lp-src-h">مصدر الرقم 180,000</p>
+              <p><b>القوائم المالية المراجعة</b> <span className="pg">ص 47</span></p>
+              <p className="lp-src-n">إيضاح (12): إيرادات البرامج المدفوعة</p>
             </div>
-            <Source page="ص 47" doc="القوائم المالية المراجعة" note="إيضاح (12): إيجارات 140,000 وإيرادات البرامج المدفوعة 180,000" />
-            <p className="mt-4 text-xs text-neutral-500">مثال توضيحي بأرقام افتراضية</p>
+            <figcaption>مثال توضيحي بأرقام افتراضية</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="osi" className="lp-sec">
+        <div className="lp-wrap lp-osi">
+          <div className="lp-osi-art" aria-hidden="true">
+            <svg viewBox="0 0 360 360">
+              <circle cx="180" cy="180" r="170" className="o3" />
+              <circle cx="180" cy="180" r="118" className="o2" />
+              <circle cx="180" cy="180" r="66" className="o1" />
+              <text x="180" y="196" textAnchor="middle" className="ok">O</text>
+              <text x="180" y="92" textAnchor="middle" className="sk">S</text>
+              <text x="180" y="40" textAnchor="middle" className="ik">I</text>
+            </svg>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">نموذج OSI في قلب المنصة</h2>
-        <p className="mt-3 text-lg text-mut">تغطي المنظمة تشغيلها أولاً، ثم خدماتها، ثم توجّه الفائض إلى تعميق أثرها. المنصة تقيس كل مرحلة بالدخل الذي يناسبها.</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {OSI.map(([k, t, d]) => (
-            <div key={k} className="rounded-2xl bg-paper p-6">
-              <span className="text-5xl font-extrabold text-brand">{k}</span>
-              <h3 className="mt-3 text-xl font-bold">{t}</h3>
-              <p className="mt-2 leading-relaxed text-mut">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="forms" className="scroll-mt-20 border-t border-neutral-200 bg-paper">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">النماذج الستة كما في الدليل</h2>
-          <p className="mt-3 text-lg text-mut">مبنية على مادة «أخصائي الاستدامة والاستثمار في المنظمات غير الربحية»، بنفس أعمدة ملحق نماذج العمل.</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FORMS.map(([k, t, d]) => (
-              <div key={t} className="rounded-2xl border border-neutral-200 bg-white p-5">
-                <p className="text-sm font-medium text-brand-dark">{k}</p>
-                <h3 className="mt-1.5 text-lg font-bold">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mut">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <div className="grid items-center gap-8 rounded-3xl border border-neutral-200 p-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:p-12">
           <div>
-            <h2 className="text-3xl font-bold">منصة واحدة لكل المنظمات التي تعمل معها</h2>
-            <p className="mt-3 text-lg leading-relaxed text-mut">
-              أضف منظمة جديدة بنقرة، فتحصل على مكتبة مستندات خاصة بها ونماذج فارغة جاهزة. ادعُ فريقك بصلاحيات مالك ومحرر ومطّلع، واعملوا على البيانات نفسها، مع سجل لكل تعديل.
+            <h2>نموذج OSI: تنمو المنظمة من الداخل إلى الخارج</h2>
+            <p className="lp-sub">تغطي المنظمة تشغيلها أولاً، ثم خدماتها، ثم توجّه الفائض المتكرر إلى تعميق أثرها. والمنصة تقيس كل حلقة بالدخل الذي يناسبها.</p>
+            <dl className="lp-osi-list">
+              <div><dt><span className="k o">O</span>التشغيل</dt><dd>تكاليف البقاء: الإدارة والمقر والأنظمة والحوكمة. يغطيها الدخل غير المقيد، وهدفها الحقيقي أن يغطيها الدخل الذاتي.</dd></div>
+              <div><dt><span className="k s">S</span>الخدمات</dt><dd>التكاليف المباشرة للبرامج والمشاريع، مع ما يُحمّل عليها من بنود التشغيل بمنهجية معلنة.</dd></div>
+              <div><dt><span className="k i">I</span>الأثر</dt><dd>بعد تغطية الحلقتين يُوجّه الفائض إلى التوسع والابتكار والاستثمار في القضية الأساسية.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms" className="lp-sec lp-mist">
+        <div className="lp-wrap">
+          <h2>ست مراحل، تنتقل نتائج كل منها إلى التي تليها</h2>
+          <p className="lp-sub">مبنية على مادة «أخصائي الاستدامة والاستثمار في المنظمات غير الربحية»، بأعمدة ملحق نماذج العمل نفسها.</p>
+          <ol className="lp-stem">
+            {STAGES.map(([n, t, d], i) => (
+              <li key={t} className={i % 2 ? "alt" : ""}>
+                <Leaf flip={i % 2 === 1} />
+                <div className="lp-stage">
+                  <span className="lp-stage-n">{n}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="lp-sec">
+        <div className="lp-wrap lp-team">
+          <div>
+            <h2>كل المنظمات التي تعمل معها في مكان واحد</h2>
+            <p className="lp-sub">
+              أضف منظمة جديدة فتحصل على مكتبة مستندات ونماذج جاهزة. ادعُ فريقك بصلاحيات مالك ومحرر ومطّلع، واعملوا على البيانات نفسها مع سجل لكل تعديل، ثم صدّر التقرير الكامل PDF أو PowerPoint.
             </p>
           </div>
-          <div className="space-y-3">
-            <div className="rounded-xl border border-brand/30 bg-brand-soft p-4"><b>منظمتك الأولى</b><p className="text-sm text-brand-dark">مكتبة مستندات ونماذج OSI مكتملة</p></div>
-            <div className="rounded-xl border border-dashed border-neutral-300 p-4 text-mut"><b className="text-ink">+ منظمة جديدة</b><p className="text-sm">مستندات ونماذج فارغة</p></div>
-          </div>
+          <ul className="lp-orgs" aria-label="مثال على قائمة المنظمات">
+            <li className="on"><span className="dot" />منظمتك الأولى<small>المستندات مكتملة</small></li>
+            <li><span className="dot half" />منظمة شريكة<small>قيد جمع المستندات</small></li>
+            <li className="add">+ منظمة جديدة<small>مستندات ونماذج فارغة</small></li>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-brand">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 px-4 py-14 sm:px-6">
-          <h2 className="flex-1 text-2xl font-bold text-ink sm:text-3xl">ابدأ بمستنداتك، وانتهِ بتحليل يمكن الدفاع عن كل رقم فيه</h2>
-          <Link href={cta} className="inline-flex min-h-12 items-center rounded-lg bg-ink px-6 font-bold text-white hover:bg-neutral-800">افتح المنصة</Link>
+      <section className="lp-cta">
+        <div className="lp-wrap lp-cta-in">
+          <h2>ابدأ بمستنداتك، وانتهِ بتحليل يمكن الدفاع عن كل رقم فيه</h2>
+          <Link href={cta} className="lp-btn light">افتح المنصة</Link>
         </div>
       </section>
 
-      <footer className="bg-ink text-sm">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-6 sm:px-6">
-          <span className="text-neutral-400">منصة تحليل الاستدامة المالية · نماذج OSI</span>
-          <span className="ms-auto"><Rights /></span>
+      <footer className="lp-foot">
+        <div className="lp-wrap lp-foot-in">
+          <span>منصة تحليل الاستدامة المالية، نماذج OSI</span>
+          <Rights />
         </div>
       </footer>
     </div>

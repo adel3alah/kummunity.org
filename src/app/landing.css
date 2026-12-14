@@ -1,0 +1,161 @@
+/* Landing page: "growth rings" visual language. ZimamX green on pine, mint and white. */
+.lp {
+  --pine: #0e3b34;
+  --pine-2: #15514a;
+  --green: #12a588;
+  --green-d: #0d7d67;
+  --leaf: #7bd3b8;
+  --mint: #ddf3ec;
+  --mist: #f3f8f6;
+  --ink: #121212;
+  --stone: #5f6b67;
+  --kufi: "Noto Kufi Arabic", "Tajawal", Tahoma, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Tajawal", Tahoma, Arial, sans-serif;
+}
+.lp-wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.lp h1, .lp h2, .lp h3 { font-family: var(--kufi); letter-spacing: 0; }
+.lp h2 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); line-height: 1.45; font-weight: 800; margin: 0; max-width: 34ch; }
+.lp h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.6; margin: 0; }
+.lp-sub { color: var(--stone); font-size: 1.12rem; line-height: 1.9; margin: 0.9rem 0 0; max-width: 62ch; }
+.lp :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+
+/* buttons */
+.lp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 999px; background: var(--green); color: var(--ink); font-weight: 700; text-decoration: none; transition: background-color .15s; }
+.lp-btn:hover { background: #15b897; }
+.lp-btn.sm { min-height: 2.5rem; padding: 0 1.1rem; font-size: .95rem; }
+.lp-btn.ghost { background: transparent; color: var(--pine); box-shadow: inset 0 0 0 1.5px var(--pine); }
+.lp-btn.ghost:hover { background: var(--mint); }
+.lp-btn.light { background: #fff; color: var(--pine); }
+.lp-btn.light:hover { background: var(--mint); }
+
+/* nav */
+.lp-nav { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); border-bottom: 1px solid #e3ece8; }
+.lp-nav-in { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
+.lp-brand { display: flex; align-items: center; gap: .6rem; color: var(--pine); font-weight: 700; text-decoration: none; }
+.lp-links { margin-inline-start: auto; display: flex; gap: 1.6rem; font-size: .95rem; }
+.lp-links a { color: var(--stone); text-decoration: none; }
+.lp-links a:hover { color: var(--pine); }
+.lp-login { color: var(--pine); font-weight: 600; text-decoration: none; font-size: .95rem; }
+@media (max-width: 760px) { .lp-links { display: none; } .lp-login { margin-inline-start: auto; } .lp-brand span { display: none; } }
+
+/* hero */
+.lp-hero { background: linear-gradient(180deg, var(--mist) 0%, #fff 100%); overflow: hidden; }
+.lp-hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.lp-kicker { color: var(--green-d); font-weight: 700; margin: 0 0 1rem; }
+.lp-hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.35; font-weight: 800; color: var(--pine); margin: 0; max-width: 14ch; }
+.lp-lead { font-size: 1.2rem; line-height: 1.95; color: #33403c; margin: 1.4rem 0 0; max-width: 56ch; }
+.lp-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.lp-hero-art { position: relative; }
+.lp-note { text-align: center; color: var(--stone); font-size: .8rem; margin: .25rem 0 0; }
+@media (max-width: 860px) { .lp-hero-in { grid-template-columns: 1fr; } .lp-hero-art { max-width: 30rem; margin-inline: auto; width: 100%; } }
+
+/* growth rings */
+.rings { width: 100%; height: auto; display: block; overflow: visible; }
+.rings .track { fill: none; stroke: var(--mint); stroke-width: 30; }
+.rings .arc { fill: none; stroke-width: 30; stroke-linecap: round; animation: lp-grow 1.5s cubic-bezier(.2,.7,.2,1) both; }
+.rings .arc-O { stroke: var(--pine); }
+.rings .arc-S { stroke: var(--green); }
+.rings .arc-I { stroke: var(--leaf); }
+.rings .core { fill: #fff; stroke: var(--mint); stroke-width: 2; }
+.rings .core-k { font: 800 22px var(--kufi); fill: var(--pine); }
+.rings .core-l { font: 600 13px "Tajawal", sans-serif; fill: var(--stone); }
+.rings .ring-label text { font: 700 12.5px "Tajawal", sans-serif; fill: #fff; paint-order: stroke; }
+.rings .rl-I text { fill: var(--pine); }
+.rings .roots path { stroke: var(--leaf); stroke-width: 3; stroke-dasharray: 6 7; animation: lp-fade .8s ease-out both; }
+.rings .doc-chip rect { fill: #fff; stroke: #cfe5dd; stroke-width: 1.5; }
+.rings .doc-t { font: 700 12.5px "Tajawal", sans-serif; fill: var(--ink); }
+.rings .doc-p { font: 600 12px "Tajawal", sans-serif; fill: var(--green-d); }
+@keyframes lp-grow { from { stroke-dasharray: 0 100; } }
+@keyframes lp-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .rings .arc, .rings .roots path { animation: none; } }
+
+/* sections */
+.lp-sec { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.lp-mist { background: var(--mist); }
+
+/* path (sequence) */
+.lp-path { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; position: relative; }
+.lp-path::before { content: ""; position: absolute; inset-inline: 1.4rem; top: 1.4rem; height: 2px; background: repeating-linear-gradient(to left, var(--leaf) 0 8px, transparent 8px 15px); }
+.lp-path li { position: relative; }
+.lp-node { display: inline-flex; align-items: center; justify-content: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--pine); color: #fff; font: 800 1.05rem var(--kufi); position: relative; box-shadow: 0 0 0 6px #fff; margin-bottom: 1.1rem; }
+.lp-path p { color: var(--stone); line-height: 1.9; margin: .5rem 0 0; }
+@media (max-width: 760px) { .lp-path { grid-template-columns: 1fr; } .lp-path::before { inset-inline: auto; inset-inline-start: 1.4rem; top: 1.4rem; bottom: 1.4rem; width: 2px; height: auto; background: repeating-linear-gradient(to bottom, var(--leaf) 0 8px, transparent 8px 15px); } .lp-path li { padding-inline-start: 4rem; } .lp-node { position: absolute; inset-inline-start: 0; top: 0; } }
+
+/* trace */
+.lp-trace { background: var(--pine); color: #e9f4f0; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.lp-trace h2 { color: #fff; }
+.lp-trace-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.lp-trace p { line-height: 1.95; font-size: 1.1rem; color: #c9dfd8; max-width: 52ch; }
+.lp-ticks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .8rem; }
+.lp-ticks li { display: flex; gap: .7rem; align-items: baseline; }
+.lp-ticks li::before { content: ""; flex: none; width: .55rem; height: .9rem; border-radius: 50% 50% 50% 0; background: var(--leaf); transform: rotate(-45deg) translateY(.15rem); }
+.lp-demo { margin: 0; background: #fff; color: var(--ink); border-radius: 1.25rem; padding: 1.25rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+.lp-demo table { width: 100%; border-collapse: collapse; font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif; font-variant-numeric: tabular-nums; }
+.lp-demo th { background: var(--green); color: var(--ink); text-align: start; font-weight: 700; padding: .6rem .75rem; font-size: .9rem; }
+.lp-demo th:first-child { border-start-start-radius: .6rem; } .lp-demo th:last-child { border-start-end-radius: .6rem; }
+.lp-demo td { padding: .7rem .75rem; border-bottom: 1px solid #e8eeec; }
+.lp-demo td.n { direction: ltr; text-align: right; }
+.lp-demo tr.hit td { background: var(--mint); }
+.lp-demo tr.hit td.n:first-of-type { box-shadow: inset 0 0 0 2px var(--green); font-weight: 700; }
+.lp-src { margin: 1rem 0 0; border-inline-start: 4px solid var(--green); background: var(--mist); border-radius: .75rem; padding: .85rem 1rem; }
+.lp-src p { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.8; }
+.lp-src .lp-src-h { color: var(--green-d); font-weight: 700; font-size: .9rem; }
+.lp-src .lp-src-n { color: var(--stone); font-size: .92rem; }
+.lp-src .pg { display: inline-block; background: var(--green); color: var(--ink); border-radius: .35rem; padding: 0 .45rem; font-size: .85rem; font-weight: 700; margin-inline-start: .35rem; }
+.lp-demo figcaption { margin-top: .8rem; color: var(--stone); font-size: .8rem; }
+@media (max-width: 860px) { .lp-trace-in { grid-template-columns: 1fr; } }
+
+/* OSI */
+.lp-osi { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.lp-osi-art svg { width: 100%; max-width: 24rem; display: block; margin-inline: auto; }
+.lp-osi-art .o3 { fill: var(--mint); } .lp-osi-art .o2 { fill: var(--leaf); } .lp-osi-art .o1 { fill: var(--pine); }
+.lp-osi-art text { font: 800 26px var(--kufi); } .lp-osi-art .ok { fill: #fff; font-size: 40px; } .lp-osi-art .sk { fill: var(--pine); } .lp-osi-art .ik { fill: var(--green-d); }
+.lp-osi-list { margin: 2rem 0 0; display: grid; gap: 1.4rem; }
+.lp-osi-list dt { display: flex; align-items: center; gap: .75rem; font: 700 1.15rem var(--kufi); color: var(--pine); }
+.lp-osi-list dd { margin: .4rem 0 0; padding-inline-start: 3.1rem; color: var(--stone); line-height: 1.9; }
+.lp-osi-list .k { width: 2.35rem; height: 2.35rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 800 1rem var(--kufi); }
+.lp-osi-list .k.o { background: var(--pine); color: #fff; } .lp-osi-list .k.s { background: var(--leaf); color: var(--pine); } .lp-osi-list .k.i { background: var(--mint); color: var(--green-d); box-shadow: inset 0 0 0 1.5px var(--leaf); }
+@media (max-width: 860px) { .lp-osi { grid-template-columns: 1fr; } .lp-osi-art svg { max-width: 15rem; } }
+
+/* stem with leaves (sequential stages) */
+.lp-stem { list-style: none; padding: 0; margin: 3.5rem auto 0; position: relative; max-width: 60rem; }
+.lp-stem::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 50%; width: 3px; margin-inline-start: -1.5px; background: linear-gradient(to bottom, var(--leaf), var(--green) 60%, var(--pine)); border-radius: 3px; }
+.lp-stem li { position: relative; width: 50%; padding-inline-end: 3.5rem; margin-bottom: 1.25rem; }
+.lp-stem li.alt { margin-inline-start: 50%; padding-inline-end: 0; padding-inline-start: 3.5rem; }
+.lp-stem .leaf { position: absolute; top: 1.1rem; width: 3.2rem; inset-inline-end: -0.2rem; fill: var(--green); }
+.lp-stem li.alt .leaf { inset-inline-end: auto; inset-inline-start: -0.2rem; }
+.lp-stem .leaf.flip { transform: scaleX(-1); }
+.lp-stem li:nth-child(3n+2) .leaf { fill: var(--leaf); } .lp-stem li:nth-child(3n) .leaf { fill: var(--pine); }
+.lp-stem .leaf .vein { stroke: rgba(255,255,255,.55); stroke-width: 1.5; fill: none; }
+.lp-stage { background: #fff; border: 1px solid #dbe9e3; border-radius: 1rem; padding: 1.1rem 1.25rem; }
+.lp-stage-n { color: var(--green-d); font-weight: 700; font-size: .9rem; }
+.lp-stage h3 { margin-top: .2rem; color: var(--pine); }
+.lp-stage p { margin: .4rem 0 0; color: var(--stone); line-height: 1.85; }
+@media (max-width: 760px) {
+  .lp-stem::before { inset-inline-start: 1rem; }
+  .lp-stem li, .lp-stem li.alt { width: auto; margin-inline-start: 0; padding-inline-start: 3rem; padding-inline-end: 0; }
+  .lp-stem .leaf, .lp-stem li.alt .leaf { inset-inline-start: -0.35rem; inset-inline-end: auto; width: 2.6rem; transform: scaleX(-1); }
+}
+
+/* organisations */
+.lp-team { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.lp-orgs { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.lp-orgs li { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center; border: 1px solid #dbe9e3; border-radius: .9rem; padding: .9rem 1.1rem; font-weight: 700; color: var(--pine); }
+.lp-orgs li small { grid-column: 2; font-weight: 500; color: var(--stone); font-size: .9rem; }
+.lp-orgs li.on { background: var(--mint); border-color: var(--leaf); }
+.lp-orgs .dot { grid-row: span 2; width: 1rem; height: 1rem; border-radius: 50%; background: var(--green); }
+.lp-orgs .dot.half { background: conic-gradient(var(--green) 0 55%, var(--mint) 0); }
+.lp-orgs li.add { border-style: dashed; grid-template-columns: 1fr; color: var(--stone); }
+.lp-orgs li.add small { grid-column: 1; }
+@media (max-width: 860px) { .lp-team { grid-template-columns: 1fr; } }
+
+/* CTA band with ring motif */
+.lp-cta { background: var(--pine); color: #fff; position: relative; overflow: hidden; }
+.lp-cta::after { content: ""; position: absolute; inset-inline-end: -6rem; top: 50%; width: 22rem; height: 22rem; margin-top: -11rem; border-radius: 50%; border: 26px solid rgba(123, 211, 184, .18); box-shadow: 0 0 0 46px rgba(18, 165, 136, .12), 0 0 0 92px rgba(18, 165, 136, .07); pointer-events: none; }
+.lp-cta-in { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; justify-content: space-between; padding-block: clamp(3rem, 6vw, 4.5rem); position: relative; z-index: 1; }
+.lp-cta h2 { color: #fff; max-width: 26ch; }
+
+.lp-foot { background: #0a2d28; color: #a9c4bc; font-size: .9rem; }
+.lp-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
