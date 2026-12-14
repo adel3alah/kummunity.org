@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { createSession, readSession } from "@/lib/session";
-import { appUrl, sendMail } from "@/lib/mail";
+import { appUrl, emailHtml, sendMail } from "@/lib/mail";
 import { newToken } from "@/lib/tokens";
 import { ROLE_AR } from "@/lib/auth";
 import type { Role } from "@/generated/prisma/client";
@@ -93,14 +93,34 @@ export async function inviteMember(formData: FormData) {
   await db.changeLog.create({
     data: { organizationId: orgId, userId: s.userId, what: "دعوة عضو", label: `${email} · ${ROLE_AR[role]}` },
   });
-  const link = `${appUrl()}/invite/${token}`;
-  const sent = await sendMail(
-    email,
-    `دعوة للانضمام إلى «${org.name}» على منصة تحليل الاستدامة المالية`,
-    `دعاك ${inviter.name} للانضمام إلى فريق «${org.name}» بصلاحية «${ROLE_AR[role]}».\n\nافتح الرابط لقبول الدعوة:\n${link}`,
-  );
+  const sent = await sendInviteMail(email, token, org.name, inviter.name, role);
   revalidatePath("/org");
   redirect(`/org?id=${orgId}&ok=${sent ? "invited" : "invitedNoMail"}`);
+}
+
+async function sendInviteMail(email: string, token: string, orgName: string, inviterName: string, role: Role) {
+  const link = `${appUrl()}/invite/${token}`;
+  const lines = [
+    `مرحباً،`,
+    `دعاك ${inviterName} للانضمام إلى فريق «${orgName}» على منصة تحليل الاستدامة المالية، بصلاحية «${ROLE_AR[role]}».`,
+    `بعد قبول الدعوة ستتمكن من الاطلاع على تحليل المنظمة ومستنداتها وتقاريرها. إن لم يكن لديك حساب على المنصة فستُنشئه في الخطوة نفسها.`,
+  ];
+  return sendMail(
+    email,
+    `دعوة للانضمام إلى «${orgName}» على منصة تحليل الاستدامة المالية`,
+    `${lines.join("\n\n")}\n\nافتح الرابط لقبول الدعوة:\n${link}`,
+    emailHtml({ heading: `دعوة للانضمام إلى «${orgName}»`, paragraphs: lines, button: { label: "قبول الدعوة", url: link }, note: "إذا وصلتك هذه الرسالة بالخطأ فيمكنك تجاهلها، ولن يُضاف بريدك إلى أي منظمة." }),
+  );
+}
+
+export async function resendInvite(formData: FormData) {
+  const orgId = str(formData, "orgId");
+  const s = await ownerOf(orgId);
+  const inv = await db.invitation.findFirst({ where: { id: str(formData, "id"), organizationId: orgId, acceptedAt: null }, include: { organization: true } });
+  if (!inv) redirect(`/org?id=${orgId}`);
+  const inviter = await db.user.findUniqueOrThrow({ where: { id: s.userId } });
+  const sent = await sendInviteMail(inv.email, inv.token, inv.organization.name, inviter.name, inv.role);
+  redirect(`/org?id=${orgId}&ok=${sent ? "resent" : "invitedNoMail"}`);
 }
 
 export async function cancelInvite(formData: FormData) {

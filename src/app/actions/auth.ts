@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { createSession, destroySession, readSession } from "@/lib/session";
-import { appUrl, sendMail } from "@/lib/mail";
+import { appUrl, emailHtml, sendMail } from "@/lib/mail";
 import { hashToken, newToken, safeNext } from "@/lib/tokens";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -97,6 +97,12 @@ export async function forgotPassword(formData: FormData) {
       email,
       "إعادة تعيين كلمة المرور · منصة تحليل الاستدامة المالية",
       `مرحباً ${user.name}،\n\nطلبت إعادة تعيين كلمة المرور. افتح الرابط التالي خلال ساعة:\n${link}\n\nإن لم تطلب ذلك فتجاهل هذه الرسالة.`,
+      emailHtml({
+        heading: "إعادة تعيين كلمة المرور",
+        paragraphs: [`مرحباً ${user.name}،`, "وصلنا طلب لإعادة تعيين كلمة المرور لحسابك. الرابط صالح لمدة ساعة واحدة."],
+        button: { label: "تعيين كلمة مرور جديدة", url: link },
+        note: "إن لم تطلب ذلك فتجاهل هذه الرسالة، وستبقى كلمة المرور الحالية كما هي.",
+      }),
     );
   }
   // Same answer whether or not the address exists.

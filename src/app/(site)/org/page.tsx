@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser, ROLE_AR } from "@/lib/auth";
 import { appUrl } from "@/lib/mail";
-import { cancelInvite, deleteOrg, inviteMember, removeMember, setRole, updateOrg } from "@/app/actions/org";
+import { cancelInvite, deleteOrg, inviteMember, removeMember, resendInvite, setRole, updateOrg } from "@/app/actions/org";
 import { Field, Label, Note, SubmitButton, btnCls, inputCls } from "@/components/ui";
 import Card from "@/components/Card";
 import LogoUpload from "@/components/LogoUpload";
@@ -12,6 +12,7 @@ const MSG: Record<string, [string, "ok" | "err" | "info"]> = {
   logoErr: ["تعذر حفظ الشعار: الصورة غير صالحة أو كبيرة جداً.", "err"],
   saved: ["حُفظ التعديل.", "ok"],
   invited: ["أُرسلت الدعوة إلى بريد الزميل.", "ok"],
+  resent: ["أُعيد إرسال الدعوة إلى بريد الزميل.", "ok"],
   invitedNoMail: ["أُنشئت الدعوة. خدمة البريد غير مفعّلة بعد، فانسخ رابط الدعوة من القائمة أدناه وأرسله للزميل بنفسك.", "info"],
   email: ["البريد الإلكتروني غير صحيح.", "err"],
   member: ["صاحب هذا البريد عضو في الفريق من قبل.", "err"],
@@ -151,7 +152,12 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
                       <div className="flex flex-wrap items-center gap-2">
                         <b dir="ltr">{i.email}</b>
                         <span className="rounded-full bg-paper px-2 py-0.5 text-xs">{ROLE_AR[i.role]}</span>
-                        <form action={cancelInvite} className="ms-auto">
+                        <form action={resendInvite} className="ms-auto">
+                          <input type="hidden" name="orgId" value={org.id} />
+                          <input type="hidden" name="id" value={i.id} />
+                          <button className="text-brand-dark hover:underline">إعادة الإرسال</button>
+                        </form>
+                        <form action={cancelInvite}>
                           <input type="hidden" name="orgId" value={org.id} />
                           <input type="hidden" name="id" value={i.id} />
                           <button className="text-red-700 hover:underline">إلغاء</button>
