@@ -90,6 +90,10 @@ model Document {
   key            String
   title          String
   category       String?
+  /// Required-document type key, e.g. "audit", "budget" (see DT in the workspace)
+  type           String?
+  /// Comma-separated years the file covers, e.g. "2024,2025"
+  years          String?
   pages          Int?
   url            String?
   sort           Int          @default(0)

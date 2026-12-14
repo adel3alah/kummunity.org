@@ -13,7 +13,9 @@
    "pages": 124,
    "url": "https://drive.google.com/file/d/1-X6IeXmgD5MdERg8-9LN6_hawHt7AWfQ/view",
    "kind": "pdf",
-   "o": 8
+   "o": 8,
+   "type": "policies",
+   "years": ""
   },
   "d01": {
    "t": "الخطة الاستراتيجية لبدار 2025-2027 (الإصدار 1.3)",
@@ -21,7 +23,9 @@
    "pages": 26,
    "url": "https://drive.google.com/file/d/1qnqbCdIWIGIveYnoaq6LqZ5xzd8vvQUh/view",
    "kind": "pdf",
-   "o": 1
+   "o": 1,
+   "type": "strategy",
+   "years": "2025,2026,2027"
   },
   "d10": {
    "t": "منصة إحسان: تقرير برنامج نطق وفاتورة التنفيذ المسددة",
@@ -29,7 +33,9 @@
    "pages": 14,
    "url": "https://drive.google.com/file/d/1Vd4PalVbOmtjSctS5CX2wKyUNedR2Ll1/view",
    "kind": "pdf",
-   "o": 10
+   "o": 10,
+   "type": "donors",
+   "years": "2026"
   },
   "d09": {
    "t": "تقرير حملة التبرع لوقف إحسان حتى 30 مارس 2026",
@@ -37,7 +43,9 @@
    "pages": 5,
    "url": "https://drive.google.com/file/d/1zaTjcXS2d03zNB8393CXc5ImiEe0aBpc/view",
    "kind": "pdf",
-   "o": 9
+   "o": 9,
+   "type": "campaigns",
+   "years": "2026"
   },
   "d03": {
    "t": "القوائم المالية المراجعة 2023 و2024 و2025",
@@ -45,7 +53,9 @@
    "pages": 62,
    "url": "https://drive.google.com/file/d/1QmOSeVCM2vUS_IJJwOHKaAKbF2wHk2_Y/view",
    "kind": "pdf",
-   "o": 3
+   "o": 3,
+   "type": "audit",
+   "years": "2023,2024,2025"
   },
   "d12": {
    "t": "سجل اتفاقيات الدعم ونشاط مركز رواء 2026 (Excel)",
@@ -53,7 +63,9 @@
    "pages": null,
    "url": "https://drive.google.com/file/d/1dJoKGmhpWH3c9xFe7WvVBaHluutMi58T/view",
    "kind": "xlsx",
-   "o": 12
+   "o": 12,
+   "type": "agreements",
+   "years": "2026"
   },
   "d02": {
    "t": "الموازنة التقديرية لبدار 2026",
@@ -61,7 +73,9 @@
    "pages": 11,
    "url": "https://drive.google.com/file/d/1Px7mNwKB2K3xHNC1_MKmRNrKT71N4DQE/view",
    "kind": "pdf",
-   "o": 2
+   "o": 2,
+   "type": "budget",
+   "years": "2026"
   },
   "d11": {
    "t": "التقرير السنوي للبرامج 2024 والتقرير السنوي للجمعية 2025",
@@ -69,7 +83,9 @@
    "pages": 76,
    "url": "https://drive.google.com/file/d/1da4H6o62ZWSt7TVdZXSH8nZYP0g75rzi/view",
    "kind": "pdf",
-   "o": 11
+   "o": 11,
+   "type": "annual",
+   "years": "2024,2025"
   },
   "d04": {
    "t": "الملف التعريفي لجمعية بدار وخدماتها",
@@ -77,7 +93,9 @@
    "pages": 28,
    "url": "https://drive.google.com/file/d/1n0TRU0pNR3jKnswE5V0JRpRtZyT3XDVZ/view",
    "kind": "pdf",
-   "o": 4
+   "o": 4,
+   "type": "services",
+   "years": ""
   },
   "d06": {
    "t": "تقرير إنجازات رواء وشراكاتها ومقتطفات من سجلات التنفيذ والمالية",
@@ -85,7 +103,9 @@
    "pages": 2,
    "url": "https://drive.google.com/file/d/1q0-_kf2h7zU92OwZ3ltOZSaqkD5HKORD/view",
    "kind": "pdf",
-   "o": 6
+   "o": 6,
+   "type": "affiliates",
+   "years": "2026"
   },
   "d07": {
    "t": "الهيكل التنظيمي وفريق العمل",
@@ -93,7 +113,9 @@
    "pages": 4,
    "url": "https://drive.google.com/file/d/1ulsPvmNq7q_H_0vs_ON3m9xU7_o4Elp4/view",
    "kind": "pdf",
-   "o": 7
+   "o": 7,
+   "type": "structure",
+   "years": ""
   },
   "d05": {
    "t": "تقارير الأداء والبرامج والمالية للربع الثالث 2026",
@@ -101,7 +123,9 @@
    "pages": 50,
    "url": "https://drive.google.com/file/d/1cCFZWHKgJyFDDJ5tb6DR-J5wkkC4N9VC/view",
    "kind": "pdf",
-   "o": 5
+   "o": 5,
+   "type": "periodic",
+   "years": "2026"
   }
  },
  "forms": {
