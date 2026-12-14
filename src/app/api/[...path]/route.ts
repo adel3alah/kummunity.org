@@ -53,7 +53,7 @@ async function handle(req: NextRequest, ctx: Ctx) {
   if (a === "me" && method === "GET") {
     const u = await db.user.findUnique({ where: { id: userId } });
     if (!u) return err(401, "unauthorized");
-    return json({ id: u.id, name: u.name, email: u.email, avatarUrl: "", isOwner: false, currentOrg: session.orgId });
+    return json({ id: u.id, name: u.name, email: u.email, avatarUrl: u.avatar || "", isOwner: false, currentOrg: session.orgId });
   }
 
   if (a === "profiles" && method === "POST") {
@@ -62,9 +62,9 @@ async function handle(req: NextRequest, ctx: Ctx) {
     const myOrgs = (await db.membership.findMany({ where: { userId }, select: { organizationId: true } })).map((m) => m.organizationId);
     const users = await db.user.findMany({
       where: { id: { in: ids }, OR: [{ memberships: { some: { organizationId: { in: myOrgs } } } }, { changes: { some: { organizationId: { in: myOrgs } } } }] },
-      select: { id: true, name: true },
+      select: { id: true, name: true, avatar: true },
     });
-    return json(Object.fromEntries(users.map((u) => [u.id, { name: u.name, avatarUrl: "" }])));
+    return json(Object.fromEntries(users.map((u) => [u.id, { name: u.name, avatarUrl: u.avatar || "" }])));
   }
 
   if (a !== "orgs") return err(404, "not_found");

@@ -17,9 +17,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <Link href={`/org?id=${cur.organizationId}`} className="rounded-lg px-3 py-2 hover:bg-white/10">ملف المنظمة والفريق</Link>
             )}
             <Link href="/account" className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-white/10">
-              <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-ink">
-                {user.name.trim().slice(0, 1)}
-              </span>
+              {user.avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={user.avatar} alt="" className="size-7 rounded-full object-cover" />
+              ) : (
+                <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-ink">
+                  {user.name.trim().slice(0, 1)}
+                </span>
+              )}
               <span className="leading-tight">
                 <b className="block max-w-36 truncate">{user.name}</b>
                 {cur && <small className="text-neutral-400">{ROLE_AR[cur.role]} · {cur.organization.short || cur.organization.name}</small>}

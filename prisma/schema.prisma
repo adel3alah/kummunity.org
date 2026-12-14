@@ -21,6 +21,8 @@ model User {
   name         String
   title        String?
   phone        String?
+  /// Profile photo as a small square data URL (resized in the browser to 256px)
+  avatar       String?
   passwordHash String
   createdAt    DateTime        @default(now())
   memberships  Membership[]

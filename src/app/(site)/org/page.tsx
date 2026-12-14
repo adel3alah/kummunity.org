@@ -94,9 +94,14 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
             <div className="divide-y divide-neutral-100">
               {members.map((x) => (
                 <div key={x.id} className="flex flex-wrap items-center gap-3 py-3">
-                  <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-soft font-bold text-brand-dark">
-                    {x.user.name.trim().slice(0, 1)}
-                  </span>
+                  {x.user.avatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={x.user.avatar} alt="" className="size-9 rounded-full object-cover" />
+                  ) : (
+                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-soft font-bold text-brand-dark">
+                      {x.user.name.trim().slice(0, 1)}
+                    </span>
+                  )}
                   <div className="min-w-40 flex-1 leading-tight">
                     <b>{x.user.name}</b> {x.userId === user.id && <span className="text-xs text-mut">(أنت)</span>}
                     <span className="block text-xs text-mut" dir="ltr" style={{ textAlign: "right" }}>{x.user.email}</span>

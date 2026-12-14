@@ -3,6 +3,7 @@
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { createSession, destroySession, readSession } from "@/lib/session";
 import { appUrl, sendMail } from "@/lib/mail";
@@ -127,6 +128,7 @@ export async function updateProfile(formData: FormData) {
     where: { id: s.userId },
     data: { name, title: str(formData, "title").slice(0, 120) || null, phone: str(formData, "phone").slice(0, 40) || null },
   });
+  revalidatePath("/", "layout");
   redirect("/account?ok=profile");
 }
 
@@ -152,4 +154,17 @@ export async function acceptInviteAction(formData: FormData) {
   if (!orgId) redirect(`/invite/${encodeURIComponent(token)}?error=used`);
   await createSession({ userId: s.userId, orgId });
   redirect(`/app?org=${orgId}`);
+}
+
+const AVATAR_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+
+/** Sets (or clears, when empty) the signed-in user's profile photo. */
+export async function setAvatar(formData: FormData) {
+  const s = await readSession();
+  if (!s) redirect("/login");
+  const avatar = str(formData, "avatar");
+  if (avatar && (avatar.length > 200_000 || !AVATAR_RE.test(avatar))) redirect("/account?error=avatar");
+  await db.user.update({ where: { id: s.userId }, data: { avatar: avatar || null } });
+  revalidatePath("/", "layout");
+  redirect(`/account?ok=${avatar ? "avatar" : "avatarRemoved"}`);
 }
