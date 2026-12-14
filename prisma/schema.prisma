@@ -1,0 +1,128 @@
+// Kummunity · OSI financial-sustainability platform data model.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  title        String?
+  phone        String?
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  memberships  Membership[]
+  resets       PasswordReset[]
+  changes      ChangeLog[]
+}
+
+model Organization {
+  id          String       @id @default(cuid())
+  name        String
+  short       String?
+  city        String?
+  field       String?
+  license     String?
+  founded     String?
+  fiscalYear  String?
+  planPeriod  String?
+  website     String?
+  createdAt   DateTime     @default(now())
+  members     Membership[]
+  invitations Invitation[]
+  documents   Document[]
+  forms       FormData[]
+  changes     ChangeLog[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           Role         @default(VIEWER)
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+}
+
+model Invitation {
+  id             String       @id @default(cuid())
+  organizationId String
+  email          String
+  role           Role         @default(EDITOR)
+  token          String       @unique
+  invitedById    String
+  createdAt      DateTime     @default(now())
+  acceptedAt     DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([email])
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A source document. `key` is what form cells cite (e.g. "d03").
+model Document {
+  id             String       @id @default(cuid())
+  organizationId String
+  key            String
+  title          String
+  category       String?
+  pages          Int?
+  url            String?
+  sort           Int          @default(0)
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, key])
+}
+
+/// One OSI work-model form per organization; `data` holds rows and cells with their sources.
+model FormData {
+  id             String       @id @default(cuid())
+  organizationId String
+  code           String
+  data           Json
+  updatedAt      DateTime     @updatedAt
+  updatedById    String?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code])
+}
+
+model ChangeLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String?
+  what           String
+  label          String       @default("")
+  fromValue      String?
+  toValue        String?
+  at             DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, at])
+}
