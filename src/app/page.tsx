@@ -74,14 +74,14 @@ export default async function Home() {
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl">
             <p className="text-sm text-neutral-400">و-1 · إجمالي الأصول</p>
-            <p className="mt-1 text-4xl font-bold text-brand" dir="ltr" style={{ textAlign: "right" }}>3,510,767</p>
+            <p className="mt-1 text-4xl font-bold text-brand" dir="ltr" style={{ textAlign: "right" }}>2,750,000</p>
             <p className="mt-3 text-sm text-neutral-300"><b className="text-white">المعادلة:</b> مجموع إجماليات فئات الأصول الأربع</p>
             <div className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>المبنى الاستثماري وأرضه</span><b dir="ltr">1,592,250</b></div>
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>أرض متبرع بها</span><b dir="ltr">805,722</b></div>
+              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>المبنى الاستثماري وأرضه</span><b dir="ltr">1,200,000</b></div>
+              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>أرض متبرع بها</span><b dir="ltr">650,000</b></div>
             </div>
-            <Source page="ص 54" doc="القوائم المالية المراجعة 2025" note="إيضاح (6): الأراضي 1,275,722، المباني بصافي قيمة دفترية 1,122,250" />
-            <p className="mt-4 text-xs text-neutral-500">مثال توضيحي من بيانات منظمة داخل المنصة</p>
+            <Source page="ص 42" doc="القوائم المالية المراجعة" note="إيضاح (6): الأراضي 900,000، والمباني بصافي قيمة دفترية 950,000" />
+            <p className="mt-4 text-xs text-neutral-500">مثال توضيحي بأرقام افتراضية</p>
           </div>
         </div>
       </section>
@@ -116,7 +116,7 @@ export default async function Home() {
           <div>
             <h2 className="text-3xl font-bold sm:text-4xl">رقم بلا مصدر لا يدخل التقرير</h2>
             <p className="mt-4 text-lg leading-relaxed text-neutral-300">
-              حين يسأل مجلس الإدارة أو المانح «من أين جاء هذا الرقم؟» يكون الجواب نقرة واحدة. النقطة الخضراء بجانب الخانة تعني أن لها مصدراً موثقاً، والرقم الأخضر يعني أنه محسوب ويمكن فتح معادلته.
+              حين يسأل مجلس الإدارة أو المانح «من أين جاء هذا الرقم؟» يكون الجواب نقرة واحدة. انقر أي رقم أو نص لترى الوثيقة والصفحة التي جاء منها؛ والرقم الأخضر يعني أنه محسوب ويمكن فتح معادلته.
             </p>
             <ul className="mt-6 space-y-3 text-neutral-200">
               {["كل مستند يعرض الأرقام المستخرجة منه وصفحاتها", "كل رقم محسوب يجمع قائمة المستندات التي يستند إليها", "التقديرات التحليلية تظهر منفصلة عن الأرقام الموثقة"].map((x) => (
@@ -126,12 +126,13 @@ export default async function Home() {
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
             <p className="text-sm text-neutral-400">تغطية O بالدخل الذاتي</p>
-            <p className="mt-1 text-4xl font-bold text-brand">114.9%</p>
+            <p className="mt-1 text-4xl font-bold text-brand">114.3%</p>
             <div className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>الدخل الذاتي: إيجارات + خدمات وبرامج مدفوعة</span><b dir="ltr">394,110</b></div>
-              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>صافي التكاليف التشغيلية O</span><b dir="ltr">342,937</b></div>
+              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>الدخل الذاتي: إيجارات + خدمات وبرامج مدفوعة</span><b dir="ltr">320,000</b></div>
+              <div className="flex justify-between rounded-lg bg-white/[0.06] px-3 py-2"><span>صافي التكاليف التشغيلية O</span><b dir="ltr">280,000</b></div>
             </div>
-            <Source page="ص 58" doc="القوائم المالية 2025" note="إيضاح (12): إيجارات 167,100 وإيرادات المركز 202,768" />
+            <Source page="ص 47" doc="القوائم المالية المراجعة" note="إيضاح (12): إيجارات 140,000 وإيرادات البرامج المدفوعة 180,000" />
+            <p className="mt-4 text-xs text-neutral-500">مثال توضيحي بأرقام افتراضية</p>
           </div>
         </div>
       </section>
