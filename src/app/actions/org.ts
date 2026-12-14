@@ -157,3 +157,16 @@ export async function deleteOrg(formData: FormData) {
   await createSession({ userId: s.userId, orgId: next?.organizationId ?? "" });
   redirect(next ? "/account?ok=deleted" : "/welcome");
 }
+
+const LOGO_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+
+/** Owner-only: sets (or clears, when empty) the organisation logo. */
+export async function setLogo(formData: FormData) {
+  const orgId = str(formData, "orgId");
+  const s = await ownerOf(orgId);
+  const logo = str(formData, "logo");
+  if (logo && (logo.length > 400_000 || !LOGO_RE.test(logo))) redirect(`/org?id=${orgId}&error=logoErr`);
+  await db.organization.update({ where: { id: orgId }, data: { logo: logo || null } });
+  await db.changeLog.create({ data: { organizationId: orgId, userId: s.userId, what: logo ? "تحديث شعار المنظمة" : "إزالة شعار المنظمة" } });
+  redirect(`/org?id=${orgId}&ok=${logo ? "logo" : "saved"}`);
+}

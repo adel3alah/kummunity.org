@@ -39,6 +39,8 @@ model Organization {
   fiscalYear  String?
   planPeriod  String?
   website     String?
+  /// Logo as a small data URL (PNG/JPEG/WebP, resized in the browser to at most 400px)
+  logo        String?
   createdAt   DateTime     @default(now())
   members     Membership[]
   invitations Invitation[]

@@ -5,9 +5,11 @@ import { appUrl } from "@/lib/mail";
 import { cancelInvite, deleteOrg, inviteMember, removeMember, setRole, updateOrg } from "@/app/actions/org";
 import { Field, Label, Note, SubmitButton, btnCls, inputCls } from "@/components/ui";
 import Card from "@/components/Card";
+import LogoUpload from "@/components/LogoUpload";
 import type { Role } from "@/generated/prisma/client";
 
 const MSG: Record<string, [string, "ok" | "err" | "info"]> = {
+  logoErr: ["تعذر حفظ الشعار: الصورة غير صالحة أو كبيرة جداً.", "err"],
   saved: ["حُفظ التعديل.", "ok"],
   invited: ["أُرسلت الدعوة إلى بريد الزميل.", "ok"],
   invitedNoMail: ["أُنشئت الدعوة. خدمة البريد غير مفعّلة بعد، فانسخ رابط الدعوة من القائمة أدناه وأرسله للزميل بنفسك.", "info"],
@@ -15,6 +17,7 @@ const MSG: Record<string, [string, "ok" | "err" | "info"]> = {
   member: ["صاحب هذا البريد عضو في الفريق من قبل.", "err"],
   lastOwner: ["لا يمكن إزالة آخر مالك أو تغيير صلاحيته. أضف مالكاً آخر أولاً.", "err"],
   invalid: ["تحقق من الحقول: اسم المنظمة حرفان على الأقل.", "err"],
+  logo: ["حُفظ شعار المنظمة.", "ok"],
   confirm: ["لم تُحذف المنظمة: الاسم الذي كتبته لا يطابق اسمها تماماً.", "err"],
 };
 const ROLE_HELP: Record<Role, string> = {
@@ -47,7 +50,11 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-end gap-4">
+      <div className="mb-6 flex flex-wrap items-center gap-4">
+        {org.logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={org.logo} alt="" className="size-16 rounded-xl border border-neutral-200 bg-white object-contain p-1" />
+        )}
         <div className="flex-1">
           <p className="text-sm font-medium text-brand-dark">ملف المنظمة</p>
           <h1 className="text-3xl font-bold">{org.name}</h1>
@@ -59,6 +66,12 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
       {m && <Note kind={m[1]}>{m[0]}</Note>}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="space-y-6">
+        {own && (
+          <Card title="شعار المنظمة">
+            <LogoUpload orgId={org.id} current={org.logo} name={org.name} />
+          </Card>
+        )}
         <Card title="بيانات المنظمة" sub={own ? "تظهر في بطاقة المنظمة وتقاريرها." : "يعدّلها مالك المنظمة."}>
           <form action={updateOrg} className="grid gap-4 sm:grid-cols-2">
             <input type="hidden" name="orgId" value={org.id} />
@@ -74,6 +87,7 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
             {own && <div className="sm:col-span-2"><SubmitButton>حفظ بيانات المنظمة</SubmitButton></div>}
           </form>
         </Card>
+        </div>
 
         <div className="space-y-6">
           <Card title={`الفريق (${org.members.length})`}>

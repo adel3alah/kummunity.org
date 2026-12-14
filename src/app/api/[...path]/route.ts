@@ -79,6 +79,7 @@ async function handle(req: NextRequest, ctx: Ctx) {
           name: o.name,
           short: o.short || o.name,
           city: o.city || "",
+          logo: o.logo || "",
           o: i + 1,
           members: Object.fromEntries(o.members.map((x) => [x.userId, x.role.toLowerCase()])),
         };
