@@ -8,10 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "db:migrate": "prisma migrate deploy",
+    "db:migrate": "prisma migrate deploy || (sleep 8 && prisma migrate deploy) || (sleep 20 && prisma migrate deploy)",
     "db:seed": "tsx prisma/seed.ts",
     "typecheck": "next typegen && tsc --noEmit",
-    "vercel-build": "prisma migrate deploy && tsx prisma/seed.ts && next build"
+    "vercel-build": "npm run db:migrate && tsx prisma/seed.ts && next build"
   },
   "dependencies": {
     "@fontsource/tajawal": "^5.3.1",
