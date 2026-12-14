@@ -100,7 +100,8 @@ async function handle(req: NextRequest, ctx: Ctx) {
     if (method === "PUT" && key && DOC_KEY.test(key)) {
       const p = docSchema.safeParse(await req.json().catch(() => null));
       if (!p.success) return err(400, "invalid");
-      const url = p.data.url && /^https:\/\//.test(p.data.url) ? p.data.url : null;
+      const url = p.data.url && /^https:\/\/\S+$/.test(p.data.url) ? p.data.url : null;
+      if (!url) return err(400, "url_required");
       const data = { title: p.data.t, category: p.data.cat ?? null, type: p.data.type ?? null, years: p.data.years || null, pages: p.data.pages ?? null, url, sort: p.data.o ?? 0 };
       await db.document.upsert({ where: { organizationId_key: { organizationId: orgId, key } }, update: data, create: { ...data, organizationId: orgId, key } });
       return json({ ok: true });
