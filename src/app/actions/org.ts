@@ -144,3 +144,16 @@ export async function removeMember(formData: FormData) {
   });
   redirect(self ? "/app" : `/org?id=${orgId}&ok=saved`);
 }
+
+/** Owner-only, permanent: removes the organisation with its documents, forms, team, invitations and log. */
+export async function deleteOrg(formData: FormData) {
+  const orgId = str(formData, "orgId");
+  const s = await ownerOf(orgId);
+  const org = await db.organization.findUnique({ where: { id: orgId } });
+  if (!org) redirect("/account");
+  if (str(formData, "confirm") !== org.name.trim()) redirect(`/org?id=${orgId}&error=confirm#delete`);
+  await db.organization.delete({ where: { id: orgId } });
+  const next = await db.membership.findFirst({ where: { userId: s.userId }, orderBy: { createdAt: "asc" } });
+  await createSession({ userId: s.userId, orgId: next?.organizationId ?? "" });
+  redirect(next ? "/account?ok=deleted" : "/welcome");
+}

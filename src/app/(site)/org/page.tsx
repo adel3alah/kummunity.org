@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser, ROLE_AR } from "@/lib/auth";
 import { appUrl } from "@/lib/mail";
-import { cancelInvite, inviteMember, removeMember, setRole, updateOrg } from "@/app/actions/org";
+import { cancelInvite, deleteOrg, inviteMember, removeMember, setRole, updateOrg } from "@/app/actions/org";
 import { Field, Label, Note, SubmitButton, btnCls, inputCls } from "@/components/ui";
 import Card from "@/components/Card";
 import type { Role } from "@/generated/prisma/client";
@@ -15,6 +15,7 @@ const MSG: Record<string, [string, "ok" | "err" | "info"]> = {
   member: ["صاحب هذا البريد عضو في الفريق من قبل.", "err"],
   lastOwner: ["لا يمكن إزالة آخر مالك أو تغيير صلاحيته. أضف مالكاً آخر أولاً.", "err"],
   invalid: ["تحقق من الحقول: اسم المنظمة حرفان على الأقل.", "err"],
+  confirm: ["لم تُحذف المنظمة: الاسم الذي كتبته لا يطابق اسمها تماماً.", "err"],
 };
 const ROLE_HELP: Record<Role, string> = {
   OWNER: "كل الصلاحيات، وإدارة الفريق وملف المنظمة",
@@ -143,6 +144,24 @@ export default async function OrgPage({ searchParams }: { searchParams: Promise<
                 </div>
               )}
             </Card>
+          )}
+
+          {own && (
+            <section id="delete" className="scroll-mt-24 rounded-2xl border border-red-200 bg-white p-6">
+              <h2 className="text-xl font-bold text-red-800">حذف المنظمة</h2>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+                يحذف المنظمة نهائياً مع كل ما فيها: {org._count.documents} مستنداً، و{org._count.forms} نموذجاً معبّأً، وفريقها
+                ({org.members.length} عضواً)، والدعوات، وسجل التغييرات. لا يمكن التراجع عن الحذف.
+              </p>
+              <form action={deleteOrg} className="mt-4 space-y-3">
+                <input type="hidden" name="orgId" value={org.id} />
+                <Label htmlFor="confirm">للتأكيد اكتب اسم المنظمة كما هو: «{org.name}»</Label>
+                <input id="confirm" name="confirm" required autoComplete="off" className={inputCls} />
+                <button className="inline-flex min-h-11 items-center rounded-lg bg-red-700 px-5 font-bold text-white hover:bg-red-800">
+                  حذف المنظمة نهائياً
+                </button>
+              </form>
+            </section>
           )}
 
           {!own && (

@@ -8,6 +8,7 @@ import Card from "@/components/Card";
 const MSG: Record<string, [string, "ok" | "err"]> = {
   profile: ["حُفظت بيانات الملف الشخصي.", "ok"],
   password: ["تغيّرت كلمة المرور.", "ok"],
+  deleted: ["حُذفت المنظمة نهائياً.", "ok"],
   name: ["الاسم حرفان على الأقل.", "err"],
   short: ["كلمة المرور الجديدة 8 أحرف على الأقل.", "err"],
   mismatch: ["كلمتا المرور الجديدتان غير متطابقتين.", "err"],
@@ -58,6 +59,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                     <input type="hidden" name="to" value="org" />
                     <button className={btnCls}>ملف المنظمة</button>
                   </form>
+                  {x.role === "OWNER" && (
+                    <Link href={`/org?id=${x.organizationId}#delete`} className={`${btnCls} text-red-700`}>
+                      حذف
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
