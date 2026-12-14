@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import "@fontsource/noto-kufi-arabic/arabic-700.css";
 import "@fontsource/noto-kufi-arabic/arabic-800.css";
 import "./landing.css";
@@ -90,7 +91,9 @@ function Leaf({ flip = false }: { flip?: boolean }) {
 }
 
 export default async function Home() {
-  const signedIn = !!(await readSession());
+  // Signed-in users never land here: their home is the platform dashboard.
+  if (await readSession()) redirect("/app");
+  const signedIn = false;
   const cta = signedIn ? "/app" : "/register";
   return (
     <div className="lp">

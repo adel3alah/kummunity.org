@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 export const inputCls =
   "block w-full min-h-11 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/25";
@@ -39,15 +38,15 @@ export function Mark({ size = 40 }: { size?: number }) {
   return <img src="/logo.png" alt="Kummunity" width={size} height={size} className="shrink-0" style={{ width: size, height: size }} />;
 }
 
-export function Brand({ dark = false }: { dark?: boolean }) {
+export function Brand({ dark = false, href = "/" }: { dark?: boolean; href?: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5">
+    <a href={href} className="flex items-center gap-2.5" title={href === "/" ? undefined : "اللوحة الرئيسية"}>
       <Mark />
       <span className={`leading-tight ${dark ? "text-white" : "text-ink"}`}>
         <b className="block text-[15px]">منصة تحليل الاستدامة المالية</b>
         <span className={`text-xs ${dark ? "text-neutral-400" : "text-mut"}`}>kummunity.org</span>
       </span>
-    </Link>
+    </a>
   );
 }
 

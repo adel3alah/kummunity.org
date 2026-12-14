@@ -10,7 +10,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="flex min-h-screen flex-col bg-paper">
       <header className="bg-ink text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
-          <Brand dark />
+          <Brand dark href="/app" />
           <nav className="ms-auto flex flex-wrap items-center gap-1 text-sm">
             <a href="/app" className="rounded-lg px-3 py-2 font-bold text-brand hover:bg-white/10">المنصة</a>
             {cur && (
