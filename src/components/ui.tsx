@@ -35,14 +35,8 @@ export function Note({ kind = "err", children }: { kind?: "err" | "ok" | "info";
 }
 
 export function Mark({ size = 40 }: { size?: number }) {
-  return (
-    <span
-      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand font-extrabold text-ink"
-      style={{ width: size, height: size, fontSize: size * 0.34 }}
-    >
-      OSI
-    </span>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/logo.png" alt="Kummunity" width={size} height={size} className="shrink-0" style={{ width: size, height: size }} />;
 }
 
 export function Brand({ dark = false }: { dark?: boolean }) {
