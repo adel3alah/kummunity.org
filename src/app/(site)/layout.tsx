@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getUser, ROLE_AR } from "@/lib/auth";
+import { getUser } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { Brand, Rights } from "@/components/ui";
 
@@ -27,7 +27,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               )}
               <span className="leading-tight">
                 <b className="block max-w-36 truncate">{user.name}</b>
-                {cur && <small className="text-neutral-400">{ROLE_AR[cur.role]} · {cur.organization.short || cur.organization.name}</small>}
               </span>
             </Link>
             <form action={logout}>
