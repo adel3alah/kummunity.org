@@ -35,10 +35,11 @@
 .lp-nav-in { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
 .lp-brand { display: flex; align-items: center; gap: .6rem; color: var(--pine); font-weight: 700; text-decoration: none; }
 .lp-links { margin-inline-start: auto; display: flex; gap: 1.6rem; font-size: .95rem; }
+.lp-nav-in > .lp-btn { margin-inline-start: .5rem; }
 .lp-links a { color: var(--stone); text-decoration: none; }
 .lp-links a:hover { color: var(--pine); }
 .lp-login { color: var(--pine); font-weight: 600; text-decoration: none; font-size: .95rem; }
-@media (max-width: 760px) { .lp-links { display: none; } .lp-login { margin-inline-start: auto; } .lp-brand span { display: none; } }
+@media (max-width: 760px) { .lp-links { display: none; } .lp-nav-in > .lp-btn { margin-inline-start: auto; } .lp-brand span { display: none; } }
 
 /* hero */
 .lp-hero { background: linear-gradient(180deg, var(--mist) 0%, #fff 100%); overflow: hidden; }

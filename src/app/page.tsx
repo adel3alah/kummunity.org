@@ -106,8 +106,7 @@ export default async function Home() {
             <a href="#osi">نموذج OSI</a>
             <a href="#forms">النماذج</a>
           </nav>
-          {!signedIn && <Link href="/login" className="lp-login">تسجيل الدخول</Link>}
-          <Link href="/app" className="lp-btn sm">افتح المنصة</Link>
+          <a href="/app" className="lp-btn sm">دخول</a>
         </div>
       </header>
 
@@ -120,7 +119,7 @@ export default async function Home() {
               تبني المنصة صورة الاستدامة المالية لمنظمتك من مستنداتها: من أين يأتي الدخل، وكم يغطي من التشغيل والخدمات، وما الذي يبقى لتعميق الأثر. وكل رقم فيها يعود بنقرة إلى الوثيقة والصفحة التي جاء منها.
             </p>
             <div className="lp-ctas">
-              <Link href={cta} className="lp-btn">ابدأ التحليل</Link>
+              <a href={cta} className="lp-btn">ابدأ التحليل</a>
               <a href="#how" className="lp-btn ghost">كيف تعمل المنصة</a>
             </div>
           </div>
@@ -243,7 +242,7 @@ export default async function Home() {
       <section className="lp-cta">
         <div className="lp-wrap lp-cta-in">
           <h2>ابدأ بمستنداتك، وانتهِ بتحليل يمكن الدفاع عن كل رقم فيه</h2>
-          <Link href={cta} className="lp-btn light">افتح المنصة</Link>
+          <a href="/app" className="lp-btn light">دخول</a>
         </div>
       </section>
 

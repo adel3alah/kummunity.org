@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
           <Brand dark />
           <nav className="ms-auto flex flex-wrap items-center gap-1 text-sm">
-            <Link href="/app" className="rounded-lg px-3 py-2 font-bold text-brand hover:bg-white/10">المنصة</Link>
+            <a href="/app" className="rounded-lg px-3 py-2 font-bold text-brand hover:bg-white/10">المنصة</a>
             {cur && (
               <Link href={`/org?id=${cur.organizationId}`} className="rounded-lg px-3 py-2 hover:bg-white/10">ملف المنظمة والفريق</Link>
             )}
