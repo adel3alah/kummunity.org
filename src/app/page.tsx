@@ -16,9 +16,9 @@ const RINGS = [
 ];
 
 const ROOT_DOCS = [
-  { t: "القوائم المالية المراجعة", p: "ص 42", x: 335 },
-  { t: "الموازنة التقديرية", p: "ص 7", x: 170 },
-  { t: "التقرير السنوي", p: "ص 18", x: 5 },
+  { t: "القوائم المالية المراجعة", p: "ص 42", x: 326 },
+  { t: "الموازنة التقديرية", p: "ص 7", x: 164 },
+  { t: "التقرير السنوي", p: "ص 18", x: 2 },
 ];
 
 const STEPS = [
@@ -45,7 +45,7 @@ function GrowthRings() {
       {/* roots: documents feeding the analysis */}
       <g className="roots" fill="none" strokeLinecap="round">
         {ROOT_DOCS.map((d, i) => (
-          <path key={d.t} d={`M${cx} ${cy + 40} C ${cx} ${cy + 160}, ${d.x + 70} ${cy + 150}, ${d.x + 70} ${cy + 238}`} style={{ animationDelay: `${0.9 + i * 0.15}s` }} />
+          <path key={d.t} d={`M${cx} ${cy + 40} C ${cx} ${cy + 160}, ${d.x + 76} ${cy + 150}, ${d.x + 76} ${cy + 238}`} style={{ animationDelay: `${0.9 + i * 0.15}s` }} />
         ))}
       </g>
       {RINGS.map((r, i) => (
@@ -58,7 +58,7 @@ function GrowthRings() {
             pathLength={100}
             className={`arc arc-${r.k}`}
             style={{ strokeDasharray: `${r.pct} 100`, animationDelay: `${0.15 + i * 0.25}s` }}
-            transform={`rotate(-90 ${cx} ${cy})`}
+            transform={`rotate(${r.pct === 100 ? -90 : -66} ${cx} ${cy})`}
           />
         </g>
       ))}
@@ -74,9 +74,9 @@ function GrowthRings() {
       ))}
       {ROOT_DOCS.map((d) => (
         <g key={`d-${d.t}`} className="doc-chip">
-          <rect x={d.x} y={cy + 238} width={140} height={58} rx={10} />
-          <text x={d.x + 128} y={cy + 262} textAnchor="start" className="doc-t">{d.t}</text>
-          <text x={d.x + 128} y={cy + 283} textAnchor="start" className="doc-p">{d.p}</text>
+          <rect x={d.x} y={cy + 238} width={152} height={58} rx={10} />
+          <text x={d.x + 140} y={cy + 262} textAnchor="start" className="doc-t">{d.t}</text>
+          <text x={d.x + 140} y={cy + 283} textAnchor="start" className="doc-p">{d.p}</text>
         </g>
       ))}
     </svg>

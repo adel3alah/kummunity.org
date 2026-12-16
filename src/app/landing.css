@@ -63,10 +63,10 @@
 .rings .core-k { font: 800 22px var(--kufi); fill: var(--pine); }
 .rings .core-l { font: 600 13px "Tajawal", sans-serif; fill: var(--stone); }
 .rings .ring-label text { font: 700 12.5px "Tajawal", sans-serif; fill: #fff; paint-order: stroke; }
-.rings .rl-I text { fill: var(--pine); }
+.rings .rl-I text, .rings .rl-S text { fill: var(--pine); }
 .rings .roots path { stroke: var(--leaf); stroke-width: 3; stroke-dasharray: 6 7; animation: lp-fade .8s ease-out both; }
 .rings .doc-chip rect { fill: #fff; stroke: #cfe5dd; stroke-width: 1.5; }
-.rings .doc-t { font: 700 12.5px "Tajawal", sans-serif; fill: var(--ink); }
+.rings .doc-t { font: 700 12px "Tajawal", sans-serif; fill: var(--ink); }
 .rings .doc-p { font: 600 12px "Tajawal", sans-serif; fill: var(--green-d); }
 @keyframes lp-grow { from { stroke-dasharray: 0 100; } }
 @keyframes lp-fade { from { opacity: 0; } }
