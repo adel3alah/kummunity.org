@@ -130,12 +130,16 @@
 .lp-stem .leaf.flip { transform: scaleX(-1); }
 .lp-stem li:nth-child(3n+2) .leaf { fill: var(--leaf); } .lp-stem li:nth-child(3n) .leaf { fill: var(--pine); }
 .lp-stem .leaf .vein { stroke: rgba(255,255,255,.55); stroke-width: 1.5; fill: none; }
+.lp-stem li.lp-phase { width: auto; margin: 2.25rem 0 1.5rem; padding: 0; text-align: center; }
+.lp-stem li.lp-phase:first-child { margin-top: 0; }
+.lp-stem li.lp-phase span { position: relative; display: inline-block; background: var(--pine); color: #fff; font-weight: 800; padding: .45rem 1.4rem; border-radius: 999px; box-shadow: 0 0 0 6px var(--mist); }
 .lp-stage { background: #fff; border: 1px solid #dbe9e3; border-radius: 1rem; padding: 1.1rem 1.25rem; }
 .lp-stage-n { color: var(--green-d); font-weight: 700; font-size: .9rem; }
 .lp-stage h3 { margin-top: .2rem; color: var(--pine); }
 .lp-stage p { margin: .4rem 0 0; color: var(--stone); line-height: 1.85; }
 @media (max-width: 760px) {
   .lp-stem::before { inset-inline-start: 1rem; }
+  .lp-stem li.lp-phase { text-align: start; padding-inline-start: 0; }
   .lp-stem li, .lp-stem li.alt { width: auto; margin-inline-start: 0; padding-inline-start: 3rem; padding-inline-end: 0; }
   .lp-stem .leaf, .lp-stem li.alt .leaf { inset-inline-start: -0.35rem; inset-inline-end: auto; width: 2.6rem; transform: scaleX(-1); }
 }
