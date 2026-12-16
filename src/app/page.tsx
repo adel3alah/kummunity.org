@@ -5,6 +5,8 @@ import "@fontsource/noto-kufi-arabic/arabic-800.css";
 import "./landing.css";
 import { readSession } from "@/lib/session";
 import { Rights } from "@/components/ui";
+import { LegalLinks } from "@/components/LegalLinks";
+import { ChatBubble } from "@/components/ChatBubble";
 
 /* Illustrative figures only; they are not taken from any organisation on the platform. */
 const RINGS = [
@@ -252,9 +254,11 @@ export default async function Home() {
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
           <span>منصة تحليل الاستدامة المالية، نماذج OSI</span>
+          <LegalLinks className="lp-legal" />
           <Rights />
         </div>
       </footer>
+      <ChatBubble />
     </div>
   );
 }

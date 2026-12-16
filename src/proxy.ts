@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC = ["/login", "/register", "/forgot", "/reset", "/invite"];
+const PUBLIC = ["/login", "/register", "/forgot", "/reset", "/invite", "/privacy", "/terms", "/contact", "/api/contact"];
 
 /** Optimistic check only: pages and API routes verify the session and membership on the server. */
 export function proxy(request: NextRequest) {

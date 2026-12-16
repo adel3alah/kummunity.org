@@ -1,4 +1,6 @@
 import { Brand, Rights } from "@/components/ui";
+import { LegalLinks } from "@/components/LegalLinks";
+import { ChatBubble } from "@/components/ChatBubble";
 
 const POINTS = [
   ["كل رقم بمصدره", "الوثيقة والصفحة والسطر الذي يثبته، أو المعادلة التي حسبته."],
@@ -9,14 +11,15 @@ const POINTS = [
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <div className="flex flex-col px-6 py-6 sm:px-10">
+      <div className="flex flex-col px-6 pt-6 pb-24 sm:px-10 lg:pb-6">
         <Brand />
         <div className="flex flex-1 items-center justify-center py-10">
           <main className="w-full max-w-sm">{children}</main>
         </div>
-        <p className="text-center text-xs">
+        <div className="flex flex-col items-center gap-2 text-center text-xs text-mut">
+          <LegalLinks className="justify-center" />
           <Rights dark={false} />
-        </p>
+        </div>
       </div>
       <div className="bg-dots relative hidden overflow-hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-center">
         <div className="absolute -top-24 -end-24 size-[28rem] rounded-full bg-brand/25 blur-[110px]" />
@@ -33,6 +36,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
       </div>
+      <ChatBubble />
     </div>
   );
 }

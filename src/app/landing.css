@@ -159,4 +159,6 @@
 .lp-cta h2 { color: #fff; max-width: 26ch; }
 
 .lp-foot { background: #0a2d28; color: #a9c4bc; font-size: .9rem; }
-.lp-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.lp-foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; padding-inline-start: 5rem; }
+.lp-legal a { color: #d7e7e2; }
+.lp-legal a:hover { color: #fff; }

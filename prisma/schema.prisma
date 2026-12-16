@@ -134,3 +134,19 @@ model ChangeLog {
 
   @@index([organizationId, at])
 }
+
+/// Messages sent from the public contact form and the chat bubble.
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  org       String   @default("")
+  phone     String   @default("")
+  message   String
+  source    String   @default("")
+  ipHash    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+}
