@@ -104,7 +104,7 @@ export default async function Home() {
           <Link href="/" className="lp-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="" width={36} height={36} />
-            <span>منصة تحليل الاستدامة المالية</span>
+            <span>منصة تعزيز الاستدامة المالية</span>
           </Link>
           <nav className="lp-links" aria-label="أقسام الصفحة">
             <a href="#how">كيف تعمل</a>
@@ -253,7 +253,7 @@ export default async function Home() {
 
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
-          <span>منصة تحليل الاستدامة المالية، نماذج OSI</span>
+          <span>منصة تعزيز الاستدامة المالية، نماذج OSI</span>
           <LegalLinks className="lp-legal" />
           <Rights />
         </div>

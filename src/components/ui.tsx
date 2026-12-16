@@ -43,7 +43,7 @@ export function Brand({ dark = false, href = "/" }: { dark?: boolean; href?: str
     <a href={href} className="flex items-center gap-2.5" title={href === "/" ? undefined : "اللوحة الرئيسية"}>
       <Mark />
       <span className={`leading-tight ${dark ? "text-white" : "text-ink"}`}>
-        <b className="block text-[15px]">منصة تحليل الاستدامة المالية</b>
+        <b className="block text-[15px]">منصة تعزيز الاستدامة المالية</b>
         <span className={`text-xs ${dark ? "text-neutral-400" : "text-mut"}`}>kummunity.org</span>
       </span>
     </a>

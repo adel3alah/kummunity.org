@@ -95,7 +95,7 @@ export async function forgotPassword(formData: FormData) {
     const link = `${appUrl()}/reset?token=${token}`;
     sent = await sendMail(
       email,
-      "إعادة تعيين كلمة المرور · منصة تحليل الاستدامة المالية",
+      "إعادة تعيين كلمة المرور · منصة تعزيز الاستدامة المالية",
       `مرحباً ${user.name}،\n\nطلبت إعادة تعيين كلمة المرور. افتح الرابط التالي خلال ساعة:\n${link}\n\nإن لم تطلب ذلك فتجاهل هذه الرسالة.`,
       emailHtml({
         heading: "إعادة تعيين كلمة المرور",

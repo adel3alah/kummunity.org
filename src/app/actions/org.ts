@@ -102,12 +102,12 @@ async function sendInviteMail(email: string, token: string, orgName: string, inv
   const link = `${appUrl()}/invite/${token}`;
   const lines = [
     `مرحباً،`,
-    `دعاك ${inviterName} للانضمام إلى فريق «${orgName}» على منصة تحليل الاستدامة المالية، بصلاحية «${ROLE_AR[role]}».`,
+    `دعاك ${inviterName} للانضمام إلى فريق «${orgName}» على منصة تعزيز الاستدامة المالية، بصلاحية «${ROLE_AR[role]}».`,
     `بعد قبول الدعوة ستتمكن من الاطلاع على تحليل المنظمة ومستنداتها وتقاريرها. إن لم يكن لديك حساب على المنصة فستُنشئه في الخطوة نفسها.`,
   ];
   return sendMail(
     email,
-    `دعوة للانضمام إلى «${orgName}» على منصة تحليل الاستدامة المالية`,
+    `دعوة للانضمام إلى «${orgName}» على منصة تعزيز الاستدامة المالية`,
     `${lines.join("\n\n")}\n\nافتح الرابط لقبول الدعوة:\n${link}`,
     emailHtml({ heading: `دعوة للانضمام إلى «${orgName}»`, paragraphs: lines, button: { label: "قبول الدعوة", url: link }, note: "إذا وصلتك هذه الرسالة بالخطأ فيمكنك تجاهلها، ولن يُضاف بريدك إلى أي منظمة." }),
   );

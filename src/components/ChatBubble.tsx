@@ -31,7 +31,7 @@ export function ChatBubble() {
             <img src="/logo.png" alt="" width={36} height={36} className="mt-0.5 size-9 rounded-full bg-white" />
             <div className="min-w-0 flex-1">
               <b className="block text-[15px]">تحدّث معنا</b>
-              <p className="text-xs leading-relaxed text-[#a9c4bc]">مهتم بتحليل الاستدامة لمنظمتك؟ اترك رسالتك ونرد عليك بالبريد.</p>
+              <p className="text-xs leading-relaxed text-[#a9c4bc]">مهتم بتعزيز الاستدامة المالية لمنظمتك؟ اترك رسالتك ونرد عليك بالبريد.</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="إغلاق" className="-m-1 grid size-9 place-items-center rounded-full text-xl text-white/80 hover:bg-white/10">
               ×

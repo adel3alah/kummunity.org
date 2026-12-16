@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = { title: "تواصل معنا · منصة تحليل الاستدامة المالية" };
+export const metadata: Metadata = { title: "تواصل معنا · منصة تعزيز الاستدامة المالية" };
 
 export default function ContactPage() {
   return (
@@ -9,7 +9,7 @@ export default function ContactPage() {
       <div>
         <h1 className="text-[clamp(1.75rem,3.5vw,2.25rem)] font-extrabold leading-tight">تواصل معنا</h1>
         <p className="mt-4 leading-loose text-neutral-700">
-          تريد تحليل الاستدامة المالية لمنظمتك، أو لديك سؤال عن المنصة أو عن نموذج OSI؟ اكتب لنا وسنرد عليك بالبريد في أقرب وقت.
+          تريد تعزيز الاستدامة المالية لمنظمتك، أو لديك سؤال عن المنصة أو عن نموذج OSI؟ اكتب لنا وسنرد عليك بالبريد في أقرب وقت.
         </p>
         <dl className="mt-8 space-y-5 text-[15px]">
           <div>
