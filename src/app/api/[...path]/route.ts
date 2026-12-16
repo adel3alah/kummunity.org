@@ -18,7 +18,7 @@ import type { Prisma } from "@/generated/prisma/client";
 type Ctx = { params: Promise<{ path: string[] }> };
 const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
 const err = (status: number, error: string) => json({ error }, status);
-const FORM_CODE = /^(card|[a-f][1-5])$/;
+const FORM_CODE = /^(card|[a-h][1-9])$/;
 const DOC_KEY = /^[a-z0-9_-]{1,40}$/i;
 const MAX_FORM_BYTES = 400_000;
 
