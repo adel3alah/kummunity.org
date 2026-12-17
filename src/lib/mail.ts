@@ -16,7 +16,7 @@ export function emailHtml(o: { heading: string; paragraphs: string[]; button?: {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5e5e5">
 <tr><td style="background:#121212;padding:18px 24px" align="right"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td style="padding-left:12px"><img src="${base}/logo.png" width="40" height="40" alt="" style="display:block;border-radius:50%"></td>
-<td style="color:#ffffff;font-size:17px;font-weight:bold">منصة تعزيز الاستدامة المالية</td></tr></table></td></tr>
+<td style="color:#ffffff;font-size:19px;font-weight:bold" dir="ltr">Kummunity</td></tr></table></td></tr>
 <tr><td style="padding:30px 28px 8px" align="right">
 <h1 style="margin:0 0 18px;font-size:22px;color:#0d7d67">${escHtml(o.heading)}</h1>${p}
 ${o.button ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 18px"><tr><td style="background:#12A588;border-radius:10px">

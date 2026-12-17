@@ -8,7 +8,7 @@ import "@fontsource/tajawal/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "منصة تعزيز الاستدامة المالية OSI · Kummunity",
+  title: "Kummunity · منصة تعزيز الاستدامة المالية",
   description:
     "منصة عربية لتعزيز الاستدامة المالية للمنظمات غير الربحية وفق نموذج OSI: مستندات المنظمة، ونماذج العمل، ومصدر كل رقم.",
   metadataBase: new URL(process.env.APP_URL || "https://kummunity.org"),

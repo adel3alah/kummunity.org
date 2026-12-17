@@ -107,7 +107,7 @@ export default async function Home() {
           <Link href="/" className="lp-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="" width={36} height={36} />
-            <span>منصة تعزيز الاستدامة المالية</span>
+            <span dir="ltr">Kummunity</span>
           </Link>
           <nav className="lp-links" aria-label="أقسام الصفحة">
             <a href="#how">كيف تعمل</a>
@@ -121,7 +121,7 @@ export default async function Home() {
       <section className="lp-hero">
         <div className="lp-wrap lp-hero-in">
           <div className="lp-hero-text">
-            <p className="lp-kicker">للمنظمات غير الربحية وأخصائيي الاستدامة والاستثمار</p>
+            <p className="lp-kicker">منصة تعزيز الاستدامة المالية، للمنظمات غير الربحية وأخصائيي الاستدامة والاستثمار</p>
             <h1>استدامة تنمو من جذور موثّقة</h1>
             <p className="lp-lead">
               تبني المنصة صورة الاستدامة المالية لمنظمتك من مستنداتها: من أين يأتي الدخل، وكم يغطي من التشغيل والخدمات، وما الذي يبقى لتعميق الأثر. وكل رقم فيها يعود بنقرة إلى الوثيقة والصفحة التي جاء منها.
@@ -257,7 +257,7 @@ export default async function Home() {
 
       <footer className="lp-foot">
         <div className="lp-wrap lp-foot-in">
-          <span>منصة تعزيز الاستدامة المالية، نماذج OSI</span>
+          <span>Kummunity · منصة تعزيز الاستدامة المالية، نماذج OSI</span>
           <LegalLinks className="lp-legal" />
           <Rights />
         </div>

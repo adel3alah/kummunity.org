@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "سياسة الخصوصية · منصة تعزيز الاستدامة المالية" };
+export const metadata: Metadata = { title: "سياسة الخصوصية · Kummunity" };
 
 const UPDATED = "16 ديسمبر 2026";
 
