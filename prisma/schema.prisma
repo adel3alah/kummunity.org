@@ -99,6 +99,8 @@ model Document {
   /// Comma-separated years the file covers, e.g. "2024,2025"
   years          String?
   pages          Int?
+  /// Pages of each year in a multi-year file, e.g. "2024:1-41,2025:42-76"
+  yearPages      String?
   url            String?
   sort           Int          @default(0)
   createdAt      DateTime     @default(now())

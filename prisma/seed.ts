@@ -15,7 +15,7 @@ const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.
 
 type Seed = {
   org: { name: string; short?: string; city?: string };
-  docs: Record<string, { t: string; cat?: string; type?: string; years?: string; pages?: number | null; url?: string; o?: number }>;
+  docs: Record<string, { t: string; cat?: string; type?: string; years?: string; pages?: number | null; yp?: string; url?: string; o?: number }>;
   forms: Record<string, Prisma.InputJsonValue>;
 };
 
@@ -41,6 +41,7 @@ async function main() {
             type: d.type ?? null,
             years: d.years || null,
             pages: d.pages ?? null,
+            yearPages: d.yp || null,
             url: d.url ?? null,
             sort: d.o ?? 0,
           })),

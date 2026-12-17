@@ -32,6 +32,7 @@ const docSchema = z.object({
   type: z.string().trim().regex(/^[a-z]{2,20}$/).optional().nullable(),
   years: z.string().trim().regex(/^(\d{4})?(,\d{4})*$/).max(120).optional().nullable(),
   pages: z.number().int().min(0).max(100000).optional().nullable(),
+  yp: z.string().trim().regex(/^(\d{4}\s*:\s*\d+\s*[-–]\s*\d+)?(\s*[,،]\s*\d{4}\s*:\s*\d+\s*[-–]\s*\d+)*$/).max(300).optional().nullable(),
   url: z.string().trim().max(2000).optional().nullable(),
   o: z.number().int().optional().nullable(),
 });
@@ -95,14 +96,14 @@ async function handle(req: NextRequest, ctx: Ctx) {
   if (coll === "docs") {
     if (method === "GET" && !key) {
       const docs = await db.document.findMany({ where: { organizationId: orgId }, orderBy: { sort: "asc" } });
-      return json(Object.fromEntries(docs.map((d) => [d.key, { t: d.title, cat: d.category, type: d.type, years: d.years || "", pages: d.pages, url: d.url || "", kind: "pdf", o: d.sort }])));
+      return json(Object.fromEntries(docs.map((d) => [d.key, { t: d.title, cat: d.category, type: d.type, years: d.years || "", pages: d.pages, yp: d.yearPages || "", url: d.url || "", kind: "pdf", o: d.sort }])));
     }
     if (method === "PUT" && key && DOC_KEY.test(key)) {
       const p = docSchema.safeParse(await req.json().catch(() => null));
       if (!p.success) return err(400, "invalid");
       const url = p.data.url && /^https:\/\/\S+$/.test(p.data.url) ? p.data.url : null;
       if (!url) return err(400, "url_required");
-      const data = { title: p.data.t, category: p.data.cat ?? null, type: p.data.type ?? null, years: p.data.years || null, pages: p.data.pages ?? null, url, sort: p.data.o ?? 0 };
+      const data = { title: p.data.t, category: p.data.cat ?? null, type: p.data.type ?? null, years: p.data.years || null, pages: p.data.pages ?? null, yearPages: p.data.yp || null, url, sort: p.data.o ?? 0 };
       await db.document.upsert({ where: { organizationId_key: { organizationId: orgId, key } }, update: data, create: { ...data, organizationId: orgId, key } });
       return json({ ok: true });
     }
