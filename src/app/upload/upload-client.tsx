@@ -57,7 +57,8 @@ export default function UploadClient() {
 
   return (
     <main dir="rtl" className="min-h-[100dvh] bg-white p-5 text-[15px] text-neutral-900">
-      <label
+      <div
+        onClick={() => state !== "up" && input.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
           setOver(true);
@@ -69,6 +70,7 @@ export default function UploadClient() {
           const f = e.dataTransfer.files?.[0];
           if (f && state !== "up") send(f);
         }}
+        role="presentation"
         className={`flex min-h-44 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center ${over ? "border-[#12a588] bg-[#e3f5f1]" : "border-neutral-300 bg-neutral-50"}`}
       >
         <input
@@ -77,14 +79,31 @@ export default function UploadClient() {
           className="sr-only"
           accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx,.pptx,.doc,.xls"
           disabled={state === "up"}
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => {
             const f = e.target.files?.[0];
+            e.target.value = "";
             if (f) send(f);
           }}
         />
-        <b className="text-base">{state === "up" ? "جارٍ الرفع…" : "اختر الملف أو اسحبه إلى هنا"}</b>
+        <b className="text-base">{state === "up" ? "جارٍ الرفع…" : "اسحب الملف إلى هنا"}</b>
+        {state !== "up" && (
+          <>
+            <span className="text-sm text-neutral-500">أو</span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                input.current?.click();
+              }}
+              className="rounded-xl bg-[#12a588] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#0d7d67] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d7d67]"
+            >
+              {state === "done" ? "استبدال بملف آخر" : "استعراض الملفات"}
+            </button>
+          </>
+        )}
         <span className="text-sm text-neutral-500">PDF أو صورة أو ملف Office، حتى 200 م.ب. يحفظ في مخزن خاص لا يفتحه إلا أعضاء المنظمة.</span>
-      </label>
+      </div>
       {state === "up" && (
         <div className="mt-4" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <div className="h-2 overflow-hidden rounded-full bg-neutral-200">
