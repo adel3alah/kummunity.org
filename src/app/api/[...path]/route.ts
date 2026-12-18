@@ -6,6 +6,7 @@
  *   POST /api/profiles                 { ids: string[] }  → names of people who share an organisation with you
  *   GET  /api/orgs                     → your organisations, with members { userId: role }
  *   GET  /api/orgs/:id/docs            PUT /api/orgs/:id/docs/:key     (owner, editor)
+ *   GET  /api/orgs/:id/docs/:key/file  (members) · POST {pathname,name} / DELETE (owner, editor)
  *   GET  /api/orgs/:id/forms           PUT /api/orgs/:id/forms/:code   (owner, editor)
  *   GET  /api/orgs/:id/log             POST /api/orgs/:id/log          (owner, editor)
  */
@@ -14,6 +15,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { readSession } from "@/lib/session";
 import type { Prisma } from "@/generated/prisma/client";
+import { get as blobGet, head as blobHead, del as blobDel } from "@vercel/blob";
 
 type Ctx = { params: Promise<{ path: string[] }> };
 const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
@@ -37,6 +39,8 @@ const docSchema = z.object({
   o: z.number().int().optional().nullable(),
 });
 
+const fileSchema = z.object({ pathname: z.string().min(5).max(400), name: z.string().trim().min(1).max(300) });
+
 const logSchema = z.object({
   what: z.string().max(200),
   label: z.string().max(500).optional(),
@@ -48,7 +52,7 @@ async function handle(req: NextRequest, ctx: Ctx) {
   const session = await readSession();
   if (!session) return err(401, "unauthorized");
   const userId = session.userId;
-  const [a, orgId, coll, key] = (await ctx.params).path;
+  const [a, orgId, coll, key, sub] = (await ctx.params).path;
   const method = req.method;
 
   if (a === "me" && method === "GET") {
@@ -96,13 +100,46 @@ async function handle(req: NextRequest, ctx: Ctx) {
   if (coll === "docs") {
     if (method === "GET" && !key) {
       const docs = await db.document.findMany({ where: { organizationId: orgId }, orderBy: { sort: "asc" } });
-      return json(Object.fromEntries(docs.map((d) => [d.key, { t: d.title, cat: d.category, type: d.type, years: d.years || "", pages: d.pages, yp: d.yearPages || "", url: d.url || "", kind: "pdf", o: d.sort }])));
+      return json(Object.fromEntries(docs.map((d) => [d.key, { t: d.title, cat: d.category, type: d.type, years: d.years || "", pages: d.pages, yp: d.yearPages || "", url: d.url || "", kind: "pdf", o: d.sort, file: d.fileKey ? { name: d.fileName || "", size: d.fileSize || 0, type: d.fileType || "", at: d.fileAt ? d.fileAt.toISOString() : null } : null }])));
+    }
+    if (key && DOC_KEY.test(key) && sub === "file") {
+      const doc = await db.document.findUnique({ where: { organizationId_key: { organizationId: orgId, key } } });
+      if (!doc) return err(404, "not_found");
+      if (method === "GET") {
+        if (!doc.fileKey) return err(404, "no_file");
+        const r = await blobGet(doc.fileKey, { access: "private" }).catch(() => null);
+        if (!r || r.statusCode !== 200) return err(404, "no_file");
+        const name = doc.fileName || "document.pdf";
+        return new NextResponse(r.stream, {
+          headers: {
+            "content-type": r.blob.contentType || doc.fileType || "application/octet-stream",
+            "content-length": String(r.blob.size),
+            "content-disposition": `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
+            "cache-control": "private, max-age=600",
+            "x-content-type-options": "nosniff",
+          },
+        });
+      }
+      if (method === "POST") {
+        const p = fileSchema.safeParse(await req.json().catch(() => null));
+        if (!p.success) return err(400, "invalid");
+        if (!p.data.pathname.startsWith(`orgs/${orgId}/${key}/`)) return err(400, "bad_path");
+        const h = await blobHead(p.data.pathname).catch(() => null);
+        if (!h) return err(400, "not_uploaded");
+        if (doc.fileKey && doc.fileKey !== h.pathname) await blobDel(doc.fileKey).catch(() => null);
+        await db.document.update({ where: { id: doc.id }, data: { fileKey: h.pathname, fileName: p.data.name, fileSize: h.size, fileType: h.contentType, fileAt: new Date() } });
+        return json({ ok: true, size: h.size });
+      }
+      if (method === "DELETE") {
+        if (doc.fileKey) await blobDel(doc.fileKey).catch(() => null);
+        await db.document.update({ where: { id: doc.id }, data: { fileKey: null, fileName: null, fileSize: null, fileType: null, fileAt: null } });
+        return json({ ok: true });
+      }
     }
     if (method === "PUT" && key && DOC_KEY.test(key)) {
       const p = docSchema.safeParse(await req.json().catch(() => null));
       if (!p.success) return err(400, "invalid");
       const url = p.data.url && /^https:\/\/\S+$/.test(p.data.url) ? p.data.url : null;
-      if (!url) return err(400, "url_required");
       const data = { title: p.data.t, category: p.data.cat ?? null, type: p.data.type ?? null, years: p.data.years || null, pages: p.data.pages ?? null, yearPages: p.data.yp || null, url, sort: p.data.o ?? 0 };
       await db.document.upsert({ where: { organizationId_key: { organizationId: orgId, key } }, update: data, create: { ...data, organizationId: orgId, key } });
       return json({ ok: true });
@@ -152,4 +189,4 @@ async function handle(req: NextRequest, ctx: Ctx) {
   return err(404, "not_found");
 }
 
-export { handle as GET, handle as POST, handle as PUT };
+export { handle as GET, handle as POST, handle as PUT, handle as DELETE };

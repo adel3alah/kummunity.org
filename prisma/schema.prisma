@@ -102,6 +102,12 @@ model Document {
   /// Pages of each year in a multi-year file, e.g. "2024:1-41,2025:42-76"
   yearPages      String?
   url            String?
+  /// Private Vercel Blob pathname of the uploaded file, served only to organisation members
+  fileKey        String?
+  fileName       String?
+  fileSize       Int?
+  fileType       String?
+  fileAt         DateTime?
   sort           Int          @default(0)
   createdAt      DateTime     @default(now())
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
