@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 
 const ERR: Record<string, string> = {
   storage_off: "التخزين غير مفعّل بعد في المنصة.",
@@ -31,7 +31,7 @@ export default function UploadClient() {
     setMsg(`${f.name} · ${sizeTxt(f.size)}`);
     try {
       const ext = (f.name.match(/\.[a-z0-9]{2,5}$/i) || [".pdf"])[0].toLowerCase();
-      const b = await upload(`orgs/${org}/${key}/file${ext}`, f, {
+      const b = await uploadPresigned(`orgs/${org}/${key}/${Date.now().toString(36)}${ext}`, f, {
         access: "private",
         handleUploadUrl: "/api/blob-upload",
         clientPayload: JSON.stringify({ org, key }),
