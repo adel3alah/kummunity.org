@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uploadPresigned } from "@vercel/blob/client";
 
 const ERR: Record<string, string> = {
@@ -21,11 +21,12 @@ export default function UploadClient() {
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
-  async function send(f: File) {
+  async function send(f: File, orgArg?: string, keyArg?: string): Promise<boolean> {
     const q = new URLSearchParams(window.location.search);
-    const org = q.get("org") || "";
-    const key = q.get("key") || "";
-    if (!org || !key) return;
+    const org = orgArg || q.get("org") || "";
+    const key = keyArg || q.get("key") || "";
+    const tell = (m: Record<string, unknown>) => window.parent?.postMessage({ ...m, key }, window.location.origin);
+    if (!org || !key) return false;
     setState("up");
     setPct(0);
     setMsg(`${f.name} · ${sizeTxt(f.size)}`);
@@ -36,7 +37,10 @@ export default function UploadClient() {
         handleUploadUrl: "/api/blob-upload",
         clientPayload: JSON.stringify({ org, key }),
         multipart: f.size > 8 * 1024 * 1024,
-        onUploadProgress: (e) => setPct(Math.round(e.percentage)),
+        onUploadProgress: (e) => {
+          setPct(Math.round(e.percentage));
+          tell({ type: "kmm-progress", pct: Math.round(e.percentage) });
+        },
       });
       const r = await fetch(`/api/orgs/${encodeURIComponent(org)}/docs/${encodeURIComponent(key)}/file`, {
         method: "POST",
@@ -46,14 +50,23 @@ export default function UploadClient() {
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "failed");
       setState("done");
       setMsg(`رُفع «${f.name}». يفتحه أعضاء فريق المنظمة من المنصة على الصفحة المشار إليها.`);
-      window.parent?.postMessage({ type: "kmm-upload", key }, window.location.origin);
+      tell({ type: "kmm-upload" });
+      return true;
     } catch (e) {
       const code = String((e as Error).message || "");
       const k = Object.keys(ERR).find((x) => code.includes(x));
       setState("err");
-      setMsg(k ? ERR[k] : "تعذر رفع الملف. جرّب مرة أخرى، أو تأكد أن الملف PDF أو صورة أو ملف Office وحجمه أقل من 200 م.ب.");
+      const m = k ? ERR[k] : "تعذر رفع الملف. جرّب مرة أخرى، أو تأكد أن الملف PDF أو صورة أو ملف Office وحجمه أقل من 200 م.ب.";
+      setMsg(m);
+      tell({ type: "kmm-upload-err", msg: m });
+      return false;
     }
   }
+
+  // Lets the workspace page upload a file chosen in its own form, through this same-origin frame.
+  useEffect(() => {
+    (window as unknown as { kmmSend?: typeof send }).kmmSend = send;
+  });
 
   return (
     <main dir="rtl" className="min-h-[100dvh] bg-white p-5 text-[15px] text-neutral-900">
