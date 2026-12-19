@@ -20,7 +20,7 @@ import { get as blobGet, head as blobHead, del as blobDel } from "@vercel/blob";
 type Ctx = { params: Promise<{ path: string[] }> };
 const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
 const err = (status: number, error: string) => json({ error }, status);
-const FORM_CODE = /^(card|[a-h][1-9])$/;
+const FORM_CODE = /^(card|rep|[a-h][1-9])$/; // rep = report comments
 const DOC_KEY = /^[a-z0-9_-]{1,40}$/i;
 const MAX_FORM_BYTES = 400_000;
 
